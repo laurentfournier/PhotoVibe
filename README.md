@@ -1,4 +1,4 @@
-# BeArtWork / PhotoVibe
+# PhotoVibe
 
 This project uses Symfony and requires Composer to manage PHP dependencies.
 
