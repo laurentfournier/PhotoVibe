@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+{% set theme = app.request.cookies.get('theme', app.session.get('theme', 'light')) %}
+<html lang="{{ app.request.locale }}" data-theme="{{ theme }}" data-bs-theme="{{ theme }}">
+  <head>
+    {% include 'header.html.twig' %}
+    {% block stylesheets %}{% endblock %}
+    {% block javascripts %}
+      {{ encore_entry_script_tags('app') }}
+    {% endblock %}
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <div class="page-window">
+      {% include 'navbar.html.twig' %}
+
+      {% block body %}{% endblock %}
+
+      {% include 'footer.html.twig' %}
+    </div>
+
+    {% block modals %}{% endblock %}
+  </body>
+</html>

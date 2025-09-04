@@ -1,0 +1,22 @@
+liip_imagine:
+    driver: 'gd'
+    resolvers:
+        default:
+            web_path: ~
+    loaders:
+        default:
+            filesystem:
+                data_root: '%kernel.project_dir%/data'
+    filter_sets:
+        thumb_600:
+            quality: 80
+            filters:
+                thumbnail: { size: [600, 600], mode: inset }
+        thumb_1200:
+            quality: 80
+            filters:
+                thumbnail: { size: [1200, 1200], mode: inset }
+        thumb_1280:
+            quality: 80
+            filters:
+                thumbnail: { size: [1280, 1280], mode: inset }

@@ -1,0 +1,263 @@
+nav:
+  home: Inicio
+  photos: Fotos
+  services: Servicios
+  contact: Contacto
+  map: Mapa
+  about: "Acerca de"
+  user: Cuenta
+  parameters: Preferencias
+  admin: Admin
+  register: Registrarse
+  identify: "Iniciar sesión"
+  logout: "Cerrar sesión"
+  switch_to_light: "Cambiar a tema claro"
+  switch_to_dark: "Cambiar a tema oscuro"
+
+home:
+  title: Inicio
+  welcome: "Bienvenido a la página artística de este fotógrafo. Aquí descubrirás más sobre él y explorarás su trabajo fotográfico."
+  parallax_message: "Captura el momento"
+
+about:
+  title: "Acerca de"
+
+
+contact:
+  attachments: "Adjuntar archivos"
+  content: Contenido
+  email: "Correo electrónico"
+  logs_title: "Registros de contacto"
+  submit: Enviar
+  title: Contacto
+  title_field: "Título"
+
+gallery:
+  filter: "Filtrar"
+  filters: "Filtros"
+  loading: "Cargando..."
+  no_photos: "No hay fotos disponibles."
+  photo_alt: "Foto %id%"
+  reset: "Restablecer"
+  title: Fotos
+
+photos:
+  title: Fotos
+  filters: "Filtros"
+  no_photos: "No hay fotos disponibles."
+  filter: "Filtrar"
+  reset: "Restablecer"
+  previous: "Anterior"
+  next: "Siguiente"
+  photo_alt: "Foto %id%"
+
+
+map:
+  title: Mapa
+
+parameters:
+  title: "Sección de parámetros"
+  intro: "Aquí puedes configurar los ajustes de la aplicación."
+  back_home: "Volver al inicio"
+
+user:
+  title: Usuario
+  profile_title: "Perfil de usuario"
+  last_connection: "Última conexión:"
+  never: Nunca
+  roles: "Rol(es):"
+  save: Guardar
+  first_name: "Nombre"
+  last_name: "Apellido"
+  email: "Correo electrónico"
+  preferred_locale: "Idioma preferido"
+  preferred_theme: "Tema preferido"
+  address_line1: "Dirección línea 1"
+  address_line2: "Dirección línea 2"
+  city: Ciudad
+  postal_code: "Código postal"
+  country: País
+  password: Contraseña
+
+login:
+  title: "Iniciar sesión"
+  email: "Correo electrónico"
+  password: Contraseña
+  remember_me: "Recuérdame"
+  submit: "Iniciar sesión"
+
+register:
+  email_intro: "Por favor confirme su correo electrónico haciendo clic en el siguiente enlace:"
+  email_subject: "Confirmación de correo electrónico"
+  submit: Registrarse
+  title: Registrarse
+
+admin:
+  title: "Centro de administración"
+  user: Usuario
+  users: Usuarios
+  photos: Fotos
+  statistics: "Estadísticas"
+  visits: Visitas
+  informations: Informations
+  total_users: "Total de usuarios"
+  total_photos: "Total de fotos"
+  total_downloads: "Total de descargas"
+  top_downloads: "Más descargadas"
+  edit_about: "Editar página Acerca de"
+  import: "Importación múltiple"
+  actions: Acciones
+  file: Archivo
+  files: Archivos
+  edit: Editar
+  add: Añadir
+  delete: Eliminar
+  confirm_delete: "¿Estás seguro?"
+  about_updated: "Página Acerca de actualizada"
+  first_name: "Nombre"
+  last_name: "Apellido"
+  last_connection: "Última conexión"
+  preferred_locale: "Idioma preferido"
+  preferred_theme: "Tema preferido"
+  address_line1: "Dirección línea 1"
+  address_line2: "Dirección línea 2"
+  city: Ciudad
+  postal_code: "Código postal"
+  country: País
+  roles: Roles
+  type: Tipo
+  location: Ubicación
+  colorimetry: Colorimetría
+  downloads: Descargas
+  uploaded: "Fecha de subida"
+  photo_parameters: "Parámetros de la foto"
+  photo: Foto
+  width: Ancho
+  height: Alto
+  types: Tipos
+  locations: Ubicaciones
+  colorimetries: Colorimetrías
+  tag: Etiqueta
+  tags: Etiquetas
+  models: Modelos
+  apply_bulk: "Aplicar a todos"
+  watermark: "Marca de agua"
+  watermark_white: "Marca de agua blanca"
+  watermark_black: "Marca de agua negra"
+  save: Guardar
+  import_soon: "Funcionalidad de importación próximamente."
+  edit_home: "Editar página de inicio"
+  edit_services: "Editar servicios"
+  edit_footer: "Editar pie de página"
+  home_updated: "Página de inicio actualizada"
+  mark_as_read: "Marcar como leído"
+  messages: Mensajes
+  reply: Responder
+  add_service: "Agregar servicio"
+  delete_selected: "Eliminar selección"
+  select_all: "Seleccionar todo"
+  edit_selected: "Editar selección"
+  update_selected: "Actualizar selección"
+  run_tests: "Ejecutar pruebas"
+  select_test: "Seleccionar prueba"
+  all_tests: "Todas las pruebas"
+  output: Salida
+  errors: Errores
+  upload_image: "Subir imagen"
+  no_image_provided: "No se proporcionó imagen."
+  update_tags: "Actualizar etiquetas"
+  update_tags_translations: "Actualizar traducciones de etiquetas"
+  update: "Actualizar"
+  confirm: "Confirmar"
+  retry: "Reintentar"
+  redo: "Rehacer"
+  close_window: "Cerrar ventana"
+  connection_to_openai: "Conexión al servicio de OpenAI"
+  approved: "Aprobado"
+  rejected: "Rechazado"
+  sending_pictures: "Enviando imágenes para analizar"
+  loading_tags: "Cargando nuevas etiquetas en la base de datos"
+  linking_tags: "Vinculando etiquetas con sus imágenes"
+  done: "Hecho"
+  failed: "Fallido"
+  result: "Resultado"
+  no_untagged_photos: "No se encontraron fotos sin etiquetas."
+  all_time: "Todo el tiempo"
+  last_month: "Último mes"
+  per_browser: "Por navegador"
+  per_country: "Por país"
+  per_os: "Por sistema operativo"
+  select_date: "Seleccionar fecha"
+  select_period: "Seleccionar período"
+  this_month: "Este mes"
+  total_visits: "Total de visitas"
+  unknown_country: "Desconocido"
+
+footer:
+  about_title: "Acerca de PhotoVibe"
+  about_text: "Integer ipsum odio, pharetra ac massa ac, pretium facilisis nibh. Donec lobortis consectetur molestie. Nullam nec diam dolor. Fusce quis viverra nunc, sit amet varius sapien."
+  links_title: "Nuestros enlaces"
+  link_advertise: Publicidad
+  link_support: Soporte
+  link_company: "Nuestra empresa"
+  link_contact: Contacto
+  terms: "Términos de uso"
+  privacy: "Política de privacidad"
+  copyright: "Copyright 2025 PhotoVibe. Todos los derechos reservados."
+  designed: "Diseñado por"
+
+form:
+  current_password: "Contraseña actual"
+  new_password: "Nueva contraseña"
+
+flash:
+  colorimetry_added: "Colorimetría añadida"
+  colorimetry_deleted: "Colorimetría eliminada"
+  colorimetry_updated: "Colorimetría actualizada"
+  contact_failed: "No se pudo enviar el correo"
+  contact_sent: "Correo enviado"
+  email_verified: "Tu correo electrónico ha sido verificado."
+  invalid_verification: "El enlace de verificación no es válido."
+  location_added: "Ubicación añadida"
+  location_deleted: "País eliminado"
+  location_updated: "Ubicación actualizada"
+  photo_added: "Foto añadida"
+  photo_deleted: "Foto eliminada"
+  photo_updated: "Foto actualizada"
+  photos_added: "Fotos añadidas"
+  profile_updated: "Perfil actualizado correctamente."
+  registration_check_email: "Por favor revisa tu correo para verificar tu cuenta."
+  tag_added: "Etiqueta añadida"
+  tag_deleted: "Etiqueta eliminada"
+  tag_updated: "Etiqueta actualizada"
+  type_added: "Tipo añadido"
+  type_deleted: "Tipo eliminado"
+  type_updated: "Tipo actualizado"
+  user_added: "Usuario añadido"
+  user_deleted: "Usuario eliminado"
+  user_updated: "Usuario actualizado"
+  wrong_current_password: "La contraseña actual es incorrecta."
+  users_deleted: "Usuarios eliminados"
+  photos_deleted: "Fotos eliminadas"
+  photos_updated: "Fotos actualizadas"
+  colorimetries_deleted: "Colorimetrías eliminadas"
+  locations_deleted: "Ubicaciones eliminadas"
+  tags_deleted: "Etiquetas eliminadas"
+  types_deleted: "Tipos eliminados"
+  watermark_updated: "Marca de agua actualizada"
+  tags_updated: "Etiquetas actualizadas"
+  messages_marked_read: "Mensajes marcados como leídos"
+  messages_deleted: "Mensajes eliminados"
+  reply_sent: "Respuesta enviada"
+
+theme:
+  light: Claro
+  dark: Oscuro
+
+role:
+  ROLE_USER: Usuario
+  ROLE_ARTIST: Artista
+  ROLE_MODEL: Modelo
+  ROLE_DONATOR: Donante
+  ROLE_ADVISER: Asesor
+  ROLE_ADMINISTRATOR: Administrador

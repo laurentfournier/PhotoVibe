@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.title'|trans }}{% endblock %}
+
+{% block body_class %}admin-page{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ 'admin.title'|trans }}</h1>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="list-group">
+          <a href="{{ path('admin_dashboard_users') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.users'|trans }}
+          </a>
+          <a href="{{ path('admin_dashboard_messages') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.messages'|trans }}
+          </a>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="list-group">
+          <a href="{{ path('admin_dashboard_photos') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.photos'|trans }}
+          </a>
+          <a href="{{ path('admin_dashboard_photo_parameters_index') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.photo_parameters'|trans }}
+          </a>
+          <a href="{{ path('admin_dashboard_watermark') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.watermark'|trans }}
+          </a>
+          <a href="{{ path('admin_update_tags_index') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.update_tags'|trans }}
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-12">
+        <div class="list-group">
+          <a href="{{ path('admin_update_tag_translations_index') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.update_tags_translations'|trans }}
+          </a>
+          <a href="{{ path('admin_dashboard_home', {'locale': app.request.locale}) }}" class="list-group-item list-group-item-action">
+            {{ 'admin.edit_home'|trans }}
+          </a>
+          <a href="{{ path('admin_services_index') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.edit_services'|trans }}
+          </a>
+          <a href="{{ path('admin_dashboard_about', {'locale': app.request.locale}) }}" class="list-group-item list-group-item-action">
+            {{ 'admin.edit_about'|trans }}
+          </a>
+          <a href="{{ path('admin_footer_index') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.edit_footer'|trans }}
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-12">
+        <div class="list-group">
+          <a href="{{ path('admin_dashboard_statistics') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.statistics'|trans }}
+          </a>
+          <a href="{{ path('admin_dashboard_visits') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.visits'|trans }}
+          </a>
+          <a href="{{ path('admin_dashboard_informations') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.informations'|trans }}
+          </a>
+          <a href="{{ path('admin_dashboard_tests') }}" class="list-group-item list-group-item-action">
+            {{ 'admin.run_tests'|trans }}
+          </a>
+        </div>
+      </div>
+    </div>
+    <br><br>
+</div>
+{% endblock %}

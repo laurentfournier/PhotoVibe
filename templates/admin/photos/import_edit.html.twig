@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+{% block title %}{{ 'admin.edit'|trans }} {{ 'admin.photos'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ 'admin.edit'|trans }} {{ 'admin.photos'|trans }}</h1>
+    {{ form_start(form) }}
+        <div class="mb-4 border p-3">
+            {{ form_row(form.apply_bulk) }}
+            {{ form_row(form.bulk.type) }}
+            {{ form_row(form.bulk.location) }}
+            {{ form_row(form.bulk.city) }}
+            {{ form_row(form.bulk.colorimetry) }}
+            {{ form_row(form.bulk.watermarkColor) }}
+            {{ form_row(form.bulk.photoTags) }}
+            {{ form_row(form.bulk.models) }}
+        </div>
+        {% for photoForm in form.photos %}
+            <div class="mb-4 border p-3">
+                <img src="{{ path('app_thumbnail_file', { filename: photoForm.vars.data.filePath|replace({'data/upload/': ''}) }) }}"
+                     srcset="{{ path('app_thumbnail_file', { filename: photoForm.vars.data.filePath|replace({'data/upload/': ''}) }) }} 1x, {{ path('app_thumbnail_file', { filename: photoForm.vars.data.filePath|replace({'data/upload/': ''}) }) }} 2x"
+                     style="max-width: 150px;" class="mb-2" loading="lazy" decoding="async" />
+                {{ form_row(photoForm.filePath) }}
+                {{ form_row(photoForm.type) }}
+                {{ form_row(photoForm.location) }}
+                {{ form_row(photoForm.city) }}
+                {{ form_row(photoForm.colorimetry) }}
+                {{ form_row(photoForm.watermarkColor) }}
+                {{ form_row(photoForm.photoTags) }}
+                {{ form_row(photoForm.models) }}
+            </div>
+        {% endfor %}
+        {{ form_row(form.submit) }}
+    {{ form_end(form) }}
+</div>
+{% endblock %}

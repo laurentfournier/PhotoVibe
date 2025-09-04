@@ -1,0 +1,27 @@
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+{% extends 'base.html.twig' %}
+{% use 'admin/_wysiwyg.html.twig' %}
+
+{% block title %}{{ 'admin.edit_services'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ 'admin.edit_services'|trans }}</h1>
+    {{ form_start(form) }}
+        {{ form_row(form.slug) }}
+        {{ form_row(form.content) }}
+        {{ form_row(form.submit) }}
+    {{ form_end(form) }}
+    <a href="{{ path('admin_services_new') }}" class="btn btn-primary mt-3">{{ 'admin.add'|trans }}</a>
+</div>
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {{ block('wysiwyg_stylesheets') }}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ block('wysiwyg_javascripts') }}
+{% endblock %}

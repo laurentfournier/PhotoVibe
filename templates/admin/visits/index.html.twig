@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.visits'|trans }}{% endblock %}
+
+{% block body_class %}admin-visits admin-page admin-visits-page{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+  <h1>{{ 'admin.visits'|trans }}</h1>
+  <form method="get" class="mb-3">
+    <label for="period" class="form-label">{{ 'admin.select_period'|trans }}</label>
+    <select name="period" id="period" class="form-select w-auto d-inline">
+      <option value="all_time"{% if period == 'all_time' %} selected{% endif %}>{{ 'admin.all_time'|trans }}</option>
+      <option value="this_month"{% if period == 'this_month' %} selected{% endif %}>{{ 'admin.this_month'|trans }}</option>
+      <option value="last_month"{% if period == 'last_month' %} selected{% endif %}>{{ 'admin.last_month'|trans }}</option>
+    </select>
+    <label for="date" class="form-label ms-2">{{ 'admin.select_date'|trans }}</label>
+    <input type="month" name="date" id="date" value="{{ date }}" class="form-control w-auto d-inline">
+    <button type="submit" class="btn btn-primary ms-2">{{ 'admin.update'|trans }}</button>
+  </form>
+  <p>{{ 'admin.total_visits'|trans }}: <strong>{{ total }}</strong></p>
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-header">{{ 'admin.per_os'|trans }}</div>
+        <ul class="list-group list-group-flush scrollable-box">
+          {% for os, count in perOs %}
+          <li class="list-group-item">{{ os }}: {{ count }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-header">{{ 'admin.per_browser'|trans }}</div>
+        <ul class="list-group list-group-flush scrollable-box">
+          {% for browser, count in perBrowser %}
+          <li class="list-group-item">{{ browser }}: {{ count }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-header">{{ 'admin.per_country'|trans }}</div>
+        <ul class="list-group list-group-flush scrollable-box">
+          {% for country, count in perCountry %}
+          <li class="list-group-item">{{ country }}: {{ count }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

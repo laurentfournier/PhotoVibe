@@ -1,0 +1,82 @@
+.fib, .fi {
+  background-size: contain;
+  background-position: 50%;
+  background-repeat: no-repeat;
+}
+
+.fi {
+  position: relative;
+  display: inline-block;
+  width: 1.333333em;
+  line-height: 1em;
+}
+
+.fi:before {
+  content: "\00a0";
+}
+
+.fi.fis {
+  width: 1em;
+}
+
+.fi-gb {
+  background-image: url('../flags/4x3/gb.svg');
+}
+.fi-gb.fis {
+  background-image: url('../flags/1x1/gb.svg');
+}
+
+.fi-fr {
+  background-image: url('../flags/4x3/fr.svg');
+}
+.fi-fr.fis {
+  background-image: url('../flags/1x1/fr.svg');
+}
+
+.fi-jp {
+  background-image: url('../flags/4x3/jp.svg');
+}
+.fi-jp.fis {
+  background-image: url('../flags/1x1/jp.svg');
+}
+.fi-us {
+  background-image: url('../flags/4x3/us.svg');
+}
+.fi-us.fis {
+  background-image: url('../flags/1x1/us.svg');
+}
+
+.fi-de {
+  background-image: url('../flags/4x3/de.svg');
+}
+.fi-de.fis {
+  background-image: url('../flags/1x1/de.svg');
+}
+
+.fi-nl {
+  background-image: url('../flags/4x3/nl.svg');
+}
+.fi-nl.fis {
+  background-image: url('../flags/1x1/nl.svg');
+}
+
+.fi-bd {
+  background-image: url('../flags/4x3/bd.svg');
+}
+.fi-bd.fis {
+  background-image: url('../flags/1x1/bd.svg');
+}
+
+.fi-it {
+  background-image: url('../flags/4x3/it.svg');
+}
+.fi-it.fis {
+  background-image: url('../flags/1x1/it.svg');
+}
+
+.fi-es {
+  background-image: url('../flags/4x3/es.svg');
+}
+.fi-es.fis {
+  background-image: url('../flags/1x1/es.svg');
+}

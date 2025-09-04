@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'login.title'|trans }}{% endblock %}
+
+{% block body_class %}login-page{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    {% if error %}
+        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+    {% endif %}
+    <form method="post" action="{{ path('app_login') }}">
+        <div class="mb-3">
+            <label for="username">{{ 'login.email'|trans }}</label>
+            <input type="text" id="username" name="_username" class="form-control" value="{{ last_username }}" />
+        </div>
+        <div class="mb-3">
+            <label for="password">{{ 'login.password'|trans }}</label>
+            <input type="password" id="password" name="_password" class="form-control" />
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" id="remember_me" name="_remember_me" class="form-check-input" />
+            <label class="form-check-label" for="remember_me">{{ 'login.remember_me'|trans }}</label>
+        </div>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}" />
+        <button type="submit" class="btn btn-primary">{{ 'login.submit'|trans }}</button>
+    </form>
+    <br><br>
+</div>
+{% endblock %}

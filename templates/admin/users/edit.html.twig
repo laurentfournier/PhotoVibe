@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+{% form_theme editForm 'bootstrap_5_layout.html.twig' %}
+
+{% set action = editForm.vars.value.id ? 'admin.edit'|trans : 'admin.add'|trans %}
+{% block title %}{{ action }} {{ 'admin.user'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ action }} {{ 'admin.user'|trans }}</h1>
+    {{ form_start(editForm) }}
+        {{ form_row(editForm.fName) }}
+        {{ form_row(editForm.lName) }}
+        {{ form_row(editForm.email) }}
+        {{ form_row(editForm.plainPassword) }}
+        {{ form_row(editForm.lastConnection) }}
+        {{ form_row(editForm.preferredLocale) }}
+        {{ form_row(editForm.preferredTheme) }}
+        {{ form_row(editForm.addressLine1) }}
+        {{ form_row(editForm.addressLine2) }}
+        {{ form_row(editForm.city) }}
+        {{ form_row(editForm.postalCode) }}
+        {{ form_row(editForm.country) }}
+        {{ form_row(editForm.roles) }}
+        {{ form_row(editForm.submit) }}
+    {{ form_end(editForm) }}
+</div>
+{% endblock %}

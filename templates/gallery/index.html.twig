@@ -1,0 +1,444 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'gallery.title'|trans }}{% endblock %}
+
+{% block body_class %}photos-page{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        #gallery {
+            transition: opacity 0.5s;
+        }
+
+        #gallery.fade-out {
+            opacity: 0.5;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ 'gallery.title'|trans }}</h1>
+    <div class="card mb-4 filter-card">
+        <div class="card-header" role="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse" aria-expanded="false" aria-controls="filterCollapse">
+            {{ 'gallery.filters'|trans }}
+        </div>
+        <div id="filterCollapse" class="collapse">
+            <div class="card-body">
+                <form method="get" class="row g-3 filter-form">
+                <div class="col-md-3">
+                    <label for="tag-input" class="form-label">{{ 'admin.tag'|trans }}</label>
+                    <input type="text" id="tag-input" name="tag" value="{{ selected.tag }}" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">{{ 'admin.type'|trans }}</label>
+                    <div class="dropdown w-100" data-bs-auto-close="outside">
+                        <button class="btn btn-outline-secondary dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+                            {{ 'admin.type'|trans }}
+                        </button>
+                        <div class="dropdown-menu w-100 p-2">
+                            {% for type in types %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="type_{{ type.id }}" name="type[]" value="{{ type.id }}"{% if type.id in selected.type %} checked{% endif %}>
+                                    <label class="form-check-label" for="type_{{ type.id }}">{{ type.name }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">{{ 'admin.location'|trans }}</label>
+                    <div class="dropdown w-100" data-bs-auto-close="outside">
+                        <button class="btn btn-outline-secondary dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+                            {{ 'admin.location'|trans }}
+                        </button>
+                        <div class="dropdown-menu w-100 p-2">
+                            {% for location in locations %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="location_{{ location.id }}" name="location[]" value="{{ location.id }}"{% if location.id in selected.location %} checked{% endif %}>
+                                    <label class="form-check-label" for="location_{{ location.id }}">{{ location.country }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">{{ 'admin.colorimetry'|trans }}</label>
+                    <div class="dropdown w-100" data-bs-auto-close="outside">
+                        <button class="btn btn-outline-secondary dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+                            {{ 'admin.colorimetry'|trans }}
+                        </button>
+                        <div class="dropdown-menu w-100 p-2">
+                            {% for colorimetry in colorimetries %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="colorimetry_{{ colorimetry.id }}" name="colorimetry[]" value="{{ colorimetry.id }}"{% if colorimetry.id in selected.colorimetry %} checked{% endif %}>
+                                    <label class="form-check-label" for="colorimetry_{{ colorimetry.id }}">{{ colorimetry.type }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">{{ 'admin.models'|trans }}</label>
+                    <div class="dropdown w-100" data-bs-auto-close="outside">
+                        <button class="btn btn-outline-secondary dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+                            {{ 'admin.models'|trans }}
+                        </button>
+                        <div class="dropdown-menu w-100 p-2">
+                            {% for model in models %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="model_{{ model.id }}" name="model[]" value="{{ model.id }}"{% if model.id in selected.model %} checked{% endif %}>
+                                    <label class="form-check-label" for="model_{{ model.id }}">{{ model.fName }} {{ model.lName }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">{{ 'gallery.filter'|trans }}</button>
+                    <a href="{{ path('app_gallery') }}" class="btn btn-secondary">{{ 'gallery.reset'|trans }}</a>
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+    {% cache 'gallery_' ~ app.request.locale ~ '_' ~ app.request.getQueryString|default('') %}
+    <div id="gallery" class="row g-1">
+        {% for photo in photos %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="gallery-image-wrapper">
+                    <img src="{{ path('liip_imagine_filter', {
+                        filter: 'thumb_600',
+                        path: 'upload/' ~ photo.filePath|replace({'data/upload/': ''})
+                    }) }}" srcset="{{ path('liip_imagine_filter', {
+                        filter: 'thumb_600',
+                        path: 'upload/' ~ photo.filePath|replace({'data/upload/': ''})
+                    }) }} 1x, {{ path('liip_imagine_filter', {
+                        filter: 'thumb_1200',
+                        path: 'upload/' ~ photo.filePath|replace({'data/upload/': ''})
+                    }) }} 2x" data-full-src="{{ path('app_uploaded_file', {
+                        filename: photo.filePath|replace({'data/upload/': ''})
+                    }) }}" data-photo-id="{{ photo.id }}" data-watermark="{{ photo.watermarkColor }}" class="img-fluid photo-thumb" alt="{{ 'gallery.photo_alt'|trans({'%id%': photo.id}) }}" loading="lazy" decoding="async">
+                </div>
+            </div>
+        {% else %}
+            <p>{{ 'gallery.no_photos'|trans }}</p>
+        {% endfor %}
+    </div>
+    {% endcache %}
+
+    <div id="scrollSentinel" class="my-3 text-center text-muted d-none">{{ 'gallery.loading'|trans }}</div>
+</div>
+{% endblock %}
+
+{% block modals %}
+    <div class="modal fade" id="downloadModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Download or Share</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="downloadThumbnail" src="" alt="Thumbnail" class="img-fluid mb-3" loading="lazy" decoding="async">
+                    <div class="d-none d-md-block mb-3">
+                        <p class="mb-2">Download sizes:</p>
+                        <div class="btn-group" role="group">
+                            <a href="#" class="btn btn-primary download-size" data-size="original">Original</a>
+                            <a href="#" class="btn btn-primary download-size" data-size="1920">1920px</a>
+                            <a href="#" class="btn btn-primary download-size" data-size="1280">1280px</a>
+                            <a href="#" class="btn btn-primary download-size" data-size="640">640px</a>
+                        </div>
+                    </div>
+                    <div class="d-md-none mb-3">
+                        <div id="cropContainer" class="crop-container mb-3 d-none">
+                            <img id="cropImage" src="" alt="Crop preview" loading="lazy" decoding="async" />
+                        </div>
+                        <label for="cropSelect" class="form-label">Choose format</label>
+                        <select id="cropSelect" class="form-select mb-3">
+                            <option value="original">Original</option>
+                            <option value="smartphone">Smartphone 9:16 (Left/right to crop)</option>
+                        </select>
+                        <button id="mobileDownloadBtn" class="btn btn-primary">Download</button>
+                    </div>
+                    <div class="mt-3">
+                        <p class="mb-2">Share:</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a id="shareEmail" href="#" class="text-decoration-none"><i class="bi bi-envelope"></i></a>
+                            <a id="shareFacebook" href="#" class="text-decoration-none"><i class="bi bi-facebook"></i></a>
+                            <a id="shareInstagram" href="#" class="text-decoration-none"><i class="bi bi-instagram"></i></a>
+                            <a id="shareTwitter" href="#" class="text-decoration-none"><i class="bi bi-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+      function initGallery() {
+        const gallery = document.getElementById('gallery');
+        if (!gallery) {
+          return;
+        }
+        const items = Array.from(gallery.children);
+        const itemsPerPage = 20;
+        let currentPage = 1;
+
+        function showPage(page) {
+          items.slice(0, page * itemsPerPage).forEach(el => el.style.display = '');
+          currentPage = page;
+        }
+
+        showPage(1);
+
+        const sentinel = document.getElementById('scrollSentinel');
+        const observer = new IntersectionObserver(entries => {
+          if (entries[0].isIntersecting) {
+            if (currentPage * itemsPerPage < items.length) {
+              showPage(currentPage + 1);
+            } else {
+              observer.disconnect();
+              sentinel.classList.add('d-none');
+            }
+          }
+        });
+
+        observer.observe(sentinel);
+
+        const watermarkWhite = "{{ watermark and watermark.whitePath ? path('app_uploaded_file', { filename: watermark.whitePath|replace({'data/upload/': ''}) }) : '' }}";
+        const watermarkBlack = "{{ watermark and watermark.blackPath ? path('app_uploaded_file', { filename: watermark.blackPath|replace({'data/upload/': ''}) }) : '' }}";
+        let currentWatermark = 'white';
+        const thumbs = Array.from(document.querySelectorAll('.photo-thumb'));
+        const downloadModal = document.getElementById('downloadModal');
+        const downloadThumb = document.getElementById('downloadThumbnail');
+        const sizeButtons = downloadModal ? Array.from(downloadModal.querySelectorAll('.download-size')) : [];
+        const cropSelect = document.getElementById('cropSelect');
+        const mobileDownloadBtn = document.getElementById('mobileDownloadBtn');
+        const cropContainer = document.getElementById('cropContainer');
+        const cropImage = document.getElementById('cropImage');
+        const shareEmail = document.getElementById('shareEmail');
+        const shareFacebook = document.getElementById('shareFacebook');
+        const shareInstagram = document.getElementById('shareInstagram');
+        const shareTwitter = document.getElementById('shareTwitter');
+        let currentImageUrl = '';
+        let currentThumbUrl = '';
+        let currentPhotoId = null;
+        let cropX = 0;
+        let cropY = 0;
+        const registerDownloadUrl = "{{ path('app_gallery_download', {'id': 0}) }}";
+
+        thumbs.forEach(function (img) {
+          img.addEventListener('click', function () {
+            currentImageUrl = img.dataset.fullSrc;
+            currentThumbUrl = img.src;
+            currentWatermark = img.dataset.watermark;
+            currentPhotoId = img.dataset.photoId;
+            openDownloadModal();
+          });
+        });
+
+        function openDownloadModal() {
+          downloadThumb.src = currentThumbUrl;
+          downloadThumb.srcset = `${currentThumbUrl} 300w, ${currentImageUrl} 1200w`;
+          if (cropSelect) {
+            cropSelect.value = 'original';
+            cropContainer.classList.add('d-none');
+            downloadThumb.classList.remove('d-none');
+          }
+          const url = currentImageUrl;
+          shareEmail.href = `mailto:?subject=Check this photo&body=${encodeURIComponent(url)}`;
+          shareFacebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+          shareInstagram.href = `https://www.instagram.com/?url=${encodeURIComponent(url)}`;
+          shareTwitter.href = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}`;
+          if (window.bootstrap) {
+            window.bootstrap.Modal.getOrCreateInstance(downloadModal).show();
+          } else {
+            downloadModal.style.display = 'block';
+          }
+        }
+
+        sizeButtons.forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+                    e.stopPropagation();
+                    const size = this.dataset.size;
+                    if (size === 'original') {
+                        downloadResized(currentImageUrl, undefined, 'original');
+                    } else {
+                        downloadResized(currentImageUrl, parseInt(size), size);
+                    }
+                });
+            });
+
+            if (cropSelect) {
+                cropSelect.addEventListener('change', function () {
+                    if (this.value === 'smartphone') {
+                        cropContainer.classList.remove('d-none');
+                        downloadThumb.classList.add('d-none');
+                        initCropper();
+                    } else {
+                        cropContainer.classList.add('d-none');
+                        downloadThumb.classList.remove('d-none');
+                    }
+                });
+            }
+
+            if (mobileDownloadBtn) {
+                mobileDownloadBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const choice = cropSelect.value;
+                    if (choice === 'original') {
+                        downloadResized(currentImageUrl, undefined, 'mobile');
+                    } else {
+                        const container = cropContainer.getBoundingClientRect();
+                        const scaleFactor = cropImage.naturalWidth / cropImage.offsetWidth;
+                        const sx = -cropX * scaleFactor;
+                        const sy = -cropY * scaleFactor;
+                        const sw = container.width * scaleFactor;
+                        const sh = container.height * scaleFactor;
+                        cropAndDownload(currentImageUrl, 1080, 1920, sx, sy, sw, sh, 'mobile');
+                    }
+                });
+            }
+
+            function initCropper() {
+                cropX = 0;
+                cropY = 0;
+                cropImage.onload = function () {
+                    const container = cropContainer.getBoundingClientRect();
+                    const scale = Math.max(container.width / cropImage.naturalWidth, container.height / cropImage.naturalHeight);
+                    const displayW = cropImage.naturalWidth * scale;
+                    const displayH = cropImage.naturalHeight * scale;
+                    cropImage.style.width = `${displayW}px`;
+                    cropImage.style.height = `${displayH}px`;
+                    cropX = (container.width - displayW) / 2;
+                    cropY = (container.height - displayH) / 2;
+                    setCropPosition();
+                };
+                cropImage.srcset = `${currentThumbUrl} 300w, ${currentImageUrl} 1200w`;
+                cropImage.src = currentImageUrl;
+                cropImage.onpointerdown = startDrag;
+            }
+
+            function setCropPosition() {
+                cropImage.style.transform = `translate(${cropX}px, ${cropY}px)`;
+            }
+
+            function startDrag(e) {
+                e.preventDefault();
+                const startX = e.clientX;
+                const startY = e.clientY;
+                const imgStartX = cropX;
+                const imgStartY = cropY;
+                cropImage.setPointerCapture(e.pointerId);
+                cropImage.onpointermove = function (ev) {
+                    const dx = ev.clientX - startX;
+                    const dy = ev.clientY - startY;
+                    const container = cropContainer.getBoundingClientRect();
+                    const imgW = cropImage.offsetWidth;
+                    const imgH = cropImage.offsetHeight;
+                    let newX = imgStartX + dx;
+                    let newY = imgStartY + dy;
+                    const minX = container.width - imgW;
+                    const minY = container.height - imgH;
+                    newX = Math.min(0, Math.max(minX, newX));
+                    newY = Math.min(0, Math.max(minY, newY));
+                    cropX = newX;
+                    cropY = newY;
+                    setCropPosition();
+                };
+                cropImage.onpointerup = cropImage.onpointercancel = function (ev) {
+                    cropImage.releasePointerCapture(ev.pointerId);
+                    cropImage.onpointermove = null;
+                    cropImage.onpointerup = null;
+                    cropImage.onpointercancel = null;
+                };
+            }
+
+            function triggerDownload(url, filename, format) {
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                if (currentPhotoId) {
+                    const endpoint = registerDownloadUrl.replace('/0/', `/${currentPhotoId}/`);
+                    fetch(endpoint, { method: 'POST', body: new URLSearchParams({ format }) });
+                }
+            }
+
+            function downloadResized(url, width, format = 'original') {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = function () {
+                    const scale = width ? width / img.width : 1;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width ? width : img.width;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    addWatermark(ctx, canvas.width, canvas.height, function () {
+                        const name = width ? `photo-${width}.jpg` : 'photo.jpg';
+                        triggerDownload(canvas.toDataURL('image/jpeg'), name, format);
+                    });
+                };
+                img.src = url;
+            }
+
+            function addWatermark(ctx, canvasWidth, canvasHeight, callback) {
+                const url = currentWatermark === 'black' ? watermarkBlack : watermarkWhite;
+                if (!url) {
+                    callback();
+                    return;
+                }
+                const wm = new Image();
+                wm.crossOrigin = 'anonymous';
+                wm.onload = function () {
+                    const wmWidth = canvasWidth * 0.2;
+                    const wmHeight = wm.height * (wmWidth / wm.width);
+                    ctx.drawImage(wm, canvasWidth - wmWidth - 10, canvasHeight - wmHeight - 10, wmWidth, wmHeight);
+                    callback();
+                };
+                wm.src = url;
+            }
+
+            function cropAndDownload(url, targetW, targetH, sx, sy, sw, sh, format = 'mobile') {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    const ctx = canvas.getContext('2d');
+                    if (sx === undefined) {
+                        const aspect = targetW / targetH;
+                        let sWidth = img.width;
+                        let sHeight = img.width / aspect;
+                        if (sHeight > img.height) {
+                            sHeight = img.height;
+                            sWidth = sHeight * aspect;
+                        }
+                        const sX = (img.width - sWidth) / 2;
+                        const sY = (img.height - sHeight) / 2;
+                        ctx.drawImage(img, sX, sY, sWidth, sHeight, 0, 0, targetW, targetH);
+                    } else {
+                        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+                    }
+                    addWatermark(ctx, targetW, targetH, function () {
+                        triggerDownload(canvas.toDataURL('image/jpeg'), `photo-${targetW}x${targetH}.jpg`, format);
+                    });
+                };
+                img.src = url;
+            }
+      }
+      document.addEventListener('DOMContentLoaded', initGallery);
+      document.addEventListener('turbo:load', initGallery);
+    </script>
+{% endblock %}

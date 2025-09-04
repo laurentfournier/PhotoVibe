@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.run_tests'|trans }}{% endblock %}
+
+{% block body_class %}admin-tests{% endblock %}
+
+{% block body %}
+  <div class="container mt-4">
+    <h1>{{ 'admin.run_tests'|trans }}</h1>
+    <form method="post" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-2">
+      <button class="btn btn-primary" type="submit">{{ 'admin.run_tests'|trans }}</button>
+      <label for="test-select" class="visually-hidden">{{ 'admin.select_test'|trans }}</label>
+      <select id="test-select" name="test" class="form-select w-auto">
+        <option value="all"{% if selectedTest == 'all' %} selected{% endif %}>{{ 'admin.all_tests'|trans }}</option>
+        {% for test in tests %}
+        <option value="{{ test }}"{% if selectedTest == test %} selected{% endif %}>{{ test }}</option>
+        {% endfor %}
+      </select>
+      {% if selectedTest == 'debug-openai-image.sh' %}
+      <label for="test-image" class="visually-hidden">{{ 'admin.upload_image'|trans }}</label>
+      <input id="test-image" name="image" type="file" accept="image/*" class="form-control w-auto">
+      {% endif %}
+    </form>
+    {% if output is not null or errorOutput is not null %}
+    <div class="mt-4">
+      <h2>{{ 'admin.errors'|trans }}</h2>
+      <pre class="bg-body-secondary p-3 rounded text-danger">{{ errorOutput }}</pre>
+    </div>
+    <div class="mt-4">
+      <h2>{{ 'admin.output'|trans }}</h2>
+      <pre class="bg-body-secondary p-3 rounded">{{ output }}</pre>
+    </div>
+    {% endif %}
+    <br><br>
+  </div>
+{% endblock %}
+

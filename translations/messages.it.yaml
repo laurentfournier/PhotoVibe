@@ -1,0 +1,263 @@
+nav:
+  home: Home
+  photos: Foto
+  services: Servizi
+  contact: Contatto
+  map: Mappa
+  about: Informazioni
+  user: Account
+  parameters: Preferenze
+  admin: Admin
+  register: Registrati
+  identify: Accedi
+  logout: Esci
+  switch_to_light: "Passa al tema chiaro"
+  switch_to_dark: "Passa al tema scuro"
+
+home:
+  title: Home
+  welcome: "Benvenuto nella pagina artistica di questo fotografo. Qui potrai scoprire di più su di lui ed esplorare il suo lavoro fotografico."
+  parallax_message: "Cattura l'attimo"
+
+about:
+  title: Informazioni
+
+
+contact:
+  attachments: "Allega file"
+  content: Contenuto
+  email: Email
+  logs_title: "Log di contatto"
+  submit: Invia
+  title: Contatto
+  title_field: Titolo
+
+gallery:
+  filter: "Filtra"
+  filters: "Filtri"
+  loading: "Caricamento..."
+  no_photos: "Nessuna foto disponibile."
+  photo_alt: "Foto %id%"
+  reset: "Reimposta"
+  title: Foto
+
+photos:
+  title: Foto
+  filters: "Filtri"
+  no_photos: "Nessuna foto disponibile."
+  filter: "Filtra"
+  reset: "Reimposta"
+  previous: "Precedente"
+  next: "Successiva"
+  photo_alt: "Foto %id%"
+
+
+map:
+  title: Mappa
+
+parameters:
+  title: "Sezione Parametri"
+  intro: "Qui puoi configurare le impostazioni dell'applicazione."
+  back_home: "Torna alla home"
+
+user:
+  title: Utente
+  profile_title: "Profilo utente"
+  last_connection: "Ultima connessione:"
+  never: Mai
+  roles: "Ruolo/i:"
+  save: Salva
+  first_name: "Nome"
+  last_name: "Cognome"
+  email: Email
+  preferred_locale: "Lingua preferita"
+  preferred_theme: "Tema preferito"
+  address_line1: "Indirizzo riga 1"
+  address_line2: "Indirizzo riga 2"
+  city: Città
+  postal_code: "CAP"
+  country: Paese
+  password: Password
+
+login:
+  title: Accesso
+  email: Email
+  password: Password
+  remember_me: "Ricordami"
+  submit: Accedi
+
+register:
+  email_intro: "Conferma la tua email cliccando sul link qui sotto:"
+  email_subject: "Conferma email"
+  submit: Registrati
+  title: Registrati
+
+admin:
+  title: "Area Admin"
+  user: Utente
+  users: Utenti
+  photos: Foto
+  statistics: Statistiche
+  visits: Visite
+  informations: Informations
+  total_users: "Totale utenti"
+  total_photos: "Totale foto"
+  total_downloads: "Totale download"
+  top_downloads: "Download principali"
+  edit_about: "Modifica pagina Informazioni"
+  import: "Importazione multipla"
+  actions: Azioni
+  file: File
+  files: File
+  edit: Modifica
+  add: Aggiungi
+  delete: Elimina
+  confirm_delete: "Sei sicuro?"
+  about_updated: "Pagina Informazioni aggiornata"
+  first_name: "Nome"
+  last_name: "Cognome"
+  last_connection: "Ultima connessione"
+  preferred_locale: "Lingua preferita"
+  preferred_theme: "Tema preferito"
+  address_line1: "Indirizzo riga 1"
+  address_line2: "Indirizzo riga 2"
+  city: Città
+  postal_code: "CAP"
+  country: Paese
+  roles: Ruoli
+  type: Tipo
+  location: Posizione
+  colorimetry: Colorimetria
+  downloads: Download
+  uploaded: "Data di caricamento"
+  photo_parameters: "Parametri foto"
+  photo: Foto
+  width: Larghezza
+  height: Altezza
+  types: Tipi
+  locations: Posizioni
+  colorimetries: Colorimetrie
+  tag: Tag
+  tags: Tag
+  models: Modelli
+  apply_bulk: "Applica a tutti"
+  watermark: Filigrana
+  watermark_white: "Filigrana bianca"
+  watermark_black: "Filigrana nera"
+  save: Salva
+  import_soon: "Funzionalità di importazione in arrivo."
+  edit_home: "Modifica pagina Home"
+  edit_services: "Modifica servizi"
+  edit_footer: "Modifica piè di pagina"
+  home_updated: "Pagina Home aggiornata"
+  mark_as_read: "Segna come letto"
+  messages: Messaggi
+  reply: Rispondi
+  add_service: "Aggiungi servizio"
+  delete_selected: "Elimina selezione"
+  select_all: "Seleziona tutto"
+  edit_selected: "Modifica selezione"
+  update_selected: "Aggiorna selezione"
+  run_tests: "Esegui test"
+  select_test: "Seleziona test"
+  all_tests: "Tutti i test"
+  output: Uscita
+  errors: Errori
+  upload_image: "Carica immagine"
+  no_image_provided: "Nessuna immagine fornita."
+  update_tags: "Aggiorna tag"
+  update_tags_translations: "Aggiorna traduzioni tag"
+  update: "Aggiorna"
+  confirm: "Conferma"
+  retry: "Riprova"
+  redo: "Ripeti"
+  close_window: "Chiudi finestra"
+  connection_to_openai: "Connessione al servizio OpenAI"
+  approved: "Approvata"
+  rejected: "Rifiutata"
+  sending_pictures: "Invio delle immagini da analizzare"
+  loading_tags: "Caricamento dei nuovi tag nel database"
+  linking_tags: "Collegamento dei tag alle immagini"
+  done: "Completato"
+  failed: "Fallito"
+  result: "Risultato"
+  no_untagged_photos: "Nessuna foto senza tag trovata."
+  all_time: "Tutto il tempo"
+  last_month: "Ultimo mese"
+  per_browser: "Per browser"
+  per_country: "Per paese"
+  per_os: "Per sistema operativo"
+  select_date: "Seleziona data"
+  select_period: "Seleziona periodo"
+  this_month: "Questo mese"
+  total_visits: "Visite totali"
+  unknown_country: "Sconosciuto"
+
+footer:
+  about_title: "Informazioni su PhotoVibe"
+  about_text: "Integer ipsum odio, pharetra ac massa ac, pretium facilisis nibh. Donec lobortis consectetur molestie. Nullam nec diam dolor. Fusce quis viverra nunc, sit amet varius sapien."
+  links_title: "I nostri link"
+  link_advertise: Pubblicità
+  link_support: Supporto
+  link_company: "La nostra azienda"
+  link_contact: Contatto
+  terms: "Termini di utilizzo"
+  privacy: "Informativa sulla privacy"
+  copyright: "Copyright 2025 PhotoVibe. Tutti i diritti riservati."
+  designed: "Progettato da"
+
+form:
+  current_password: "Password attuale"
+  new_password: "Nuova password"
+
+flash:
+  colorimetry_added: "Colorimetria aggiunta"
+  colorimetry_deleted: "Colorimetria eliminata"
+  colorimetry_updated: "Colorimetria aggiornata"
+  contact_failed: "Impossibile inviare l'email"
+  contact_sent: "Email inviata"
+  email_verified: "La tua email è stata verificata."
+  invalid_verification: "Il link di verifica non è valido."
+  location_added: "Posizione aggiunta"
+  location_deleted: "Posizione eliminata"
+  location_updated: "Posizione aggiornata"
+  photo_added: "Foto aggiunta"
+  photo_deleted: "Foto eliminata"
+  photo_updated: "Foto aggiornata"
+  photos_added: "Foto aggiunte"
+  profile_updated: "Profilo aggiornato con successo."
+  registration_check_email: "Controlla la tua email per verificare l'account."
+  tag_added: "Tag aggiunto"
+  tag_deleted: "Tag eliminato"
+  tag_updated: "Tag aggiornato"
+  type_added: "Tipo aggiunto"
+  type_deleted: "Tipo eliminato"
+  type_updated: "Tipo aggiornato"
+  user_added: "Utente aggiunto"
+  user_deleted: "Utente eliminato"
+  user_updated: "Utente aggiornato"
+  wrong_current_password: "La password attuale non è corretta."
+  users_deleted: "Utenti eliminati"
+  photos_deleted: "Foto eliminate"
+  photos_updated: "Foto aggiornate"
+  colorimetries_deleted: "Colorimetrie eliminate"
+  locations_deleted: "Posizioni eliminate"
+  tags_deleted: "Tag eliminati"
+  types_deleted: "Tipi eliminati"
+  watermark_updated: "Filigrana aggiornata"
+  tags_updated: "Tag aggiornati"
+  messages_marked_read: "Messaggi segnati come letti"
+  messages_deleted: "Messaggi eliminati"
+  reply_sent: "Risposta inviata"
+
+theme:
+  light: Chiaro
+  dark: Scuro
+
+role:
+  ROLE_USER: Utente
+  ROLE_ARTIST: Artista
+  ROLE_MODEL: Modello
+  ROLE_DONATOR: Donatore
+  ROLE_ADVISER: Consulente
+  ROLE_ADMINISTRATOR: Amministratore

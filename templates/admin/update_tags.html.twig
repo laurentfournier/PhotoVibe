@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.update_tags'|trans }}{% endblock %}
+
+{% block body_class %}admin-page{% endblock %}
+
+{% block body %}
+  {% embed 'admin/_update_tags_content.html.twig' %}
+    {% block update_tags_actions %}
+      <form method="post" action="{{ path('admin_update_tags_update') }}" class="d-inline">
+        <button type="submit" class="btn btn-primary">{{ 'admin.update'|trans }}</button>
+      </form>
+      <form method="post" action="{{ path('admin_update_tags_update') }}" class="d-inline ms-2">
+        <button type="submit" class="btn btn-secondary">{{ 'admin.redo'|trans }}</button>
+      </form>
+      {% if logs is defined %}
+        <form method="post" action="{{ path('admin_update_tags_confirm') }}" class="d-inline ms-2">
+          {% for item in results %}
+            <p>
+              <img src="{{ path('app_thumbnail_file', { filename: item.photo.filePath|replace({'data/upload/': ''}) }) }}"
+                  srcset="{{ path('app_thumbnail_file', { filename: item.photo.filePath|replace({'data/upload/': ''}) }) }} 1x, {{ path('app_thumbnail_file', { filename: item.photo.filePath|replace({'data/upload/': ''}) }) }} 2x"
+                  alt="Photo {{ item.photo.id }}" style="max-width: 75px;" loading="lazy" decoding="async">
+              : {{ item.tags|join(', ') }}
+            </p>
+          {% endfor %}
+          <button type="submit" class="btn btn-success">{{ 'admin.confirm'|trans }}</button>
+        </form>
+      {% endif %}
+    {% endblock %}
+  {% endembed %}
+{% endblock %}

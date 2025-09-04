@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Controller;
+
+use App\Repository\PhotoRepository;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
+use Symfony\Component\HttpKernel\Attribute\Cache;
+
+class HomeController extends AbstractController
+{
+    #[Route('/', name: 'app_home')]
+    #[Cache(public: true, maxage: 600, smaxage: 600)]
+    public function index(Request $request, PhotoRepository $photoRepository, TranslatorInterface $translator): Response
+    {
+        $projectDir = $this->getParameter('kernel.project_dir');
+        $locale = $request->getLocale();
+        $file = $this->getParameter('home_file_' . $locale);
+        if (!is_string($file) || !file_exists($file)) {
+            $file = $this->getParameter('home_file_en');
+        }
+        $content = file_exists($file) ? file_get_contents($file) : $translator->trans('home.welcome');
+        $photos = $photoRepository->findRandom(5);
+
+        $response = $this->render('home/index.html.twig', [
+            'controllerName' => 'HomeController',
+            'controllerPath' => substr(__FILE__, strlen($projectDir) + 1),
+            'templatePath' => 'templates/home/index.html.twig',
+            'photos' => $photos,
+            'homeContent' => $content,
+        ]);
+
+        $etag = $this->createEtag();
+        $response->setEtag($etag);
+        if ($response->isNotModified($request)) {
+            return $response;
+        }
+
+        return $response;
+    }
+
+    private function createEtag(): string
+    {
+        return md5('home_last_update');
+    }
+}

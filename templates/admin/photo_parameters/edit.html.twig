@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+{% form_theme editForm 'bootstrap_5_layout.html.twig' %}
+
+{% set action = editForm.vars.value.id ? 'admin.edit'|trans : 'admin.add'|trans %}
+{% block title %}{{ action }} {{ parameterLabel|trans }}{% endblock %}
+
+{% block body_class %}admin-photo-parameters-edit-page{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ action }} {{ parameterLabel|trans }}</h1>
+    {{ form_start(editForm) }}
+        {% for field in editForm %}
+            {% if field.vars.name != 'submit' %}
+                {{ form_row(field) }}
+            {% endif %}
+        {% endfor %}
+        {{ form_row(editForm.submit, {'label': action}) }}
+    {{ form_end(editForm) }}
+</div>
+{% endblock %}

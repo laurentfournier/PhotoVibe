@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.update_tags_translations'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+  <h1>{{ 'admin.update_tags_translations'|trans }}</h1>
+  <div class="mb-3">
+    <form method="post" action="{{ path('admin_update_tag_translations_run') }}" class="d-inline">
+      <button type="submit" class="btn btn-primary">{{ 'admin.update'|trans }}</button>
+    </form>
+  </div>
+  {% if output is defined %}
+    <div class="mb-3">
+      <h5>{{ 'admin.output'|trans }}</h5>
+      <pre class="p-2 border" style="height:200px; overflow:auto;">{{ output|join('\n') }}</pre>
+    </div>
+  {% endif %}
+  {% if errors is defined and errors %}
+    <div class="mb-3">
+      <h5>{{ 'admin.errors'|trans }}</h5>
+      <pre class="p-2 border text-danger" style="height:200px; overflow:auto;">{{ errors|join('\n') }}</pre>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

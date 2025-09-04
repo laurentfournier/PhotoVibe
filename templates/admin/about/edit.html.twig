@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+{% form_theme aboutForm 'bootstrap_5_layout.html.twig' %}
+{% use 'admin/_wysiwyg.html.twig' %}
+
+{% block title %}{{ 'admin.edit_about'|trans }}{% endblock %}
+
+{% block body_class %}admin-about-page{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ 'admin.edit_about'|trans }}</h1>
+    {{ form_start(aboutForm) }}
+        {{ form_row(aboutForm.content) }}
+        {{ form_row(aboutForm.submit) }}
+    {{ form_end(aboutForm) }}
+</div>
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {{ block('wysiwyg_stylesheets') }}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ block('wysiwyg_javascripts') }}
+{% endblock %}

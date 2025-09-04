@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+{% block title %}{{ 'admin.watermark'|trans }}{% endblock %}
+
+{% block body_class %}admin-watermark-page{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ 'admin.watermark'|trans }}</h1>
+    {{ form_start(form) }}
+        {{ form_row(form.white) }}
+        {% if watermark.whitePath %}
+            <img src="{{ path('app_thumbnail_file', { filename: watermark.whitePath|replace({'data/upload/': ''}) }) }}" srcset="{{ path('app_thumbnail_file', { filename: watermark.whitePath|replace({'data/upload/': ''}) }) }} 1x, {{ path('app_thumbnail_file', { filename: watermark.whitePath|replace({'data/upload/': ''}) }) }} 2x" style="max-width:150px;" class="mb-3" loading="lazy" decoding="async" />
+        {% endif %}
+        {{ form_row(form.removeWhite) }}
+        {{ form_row(form.black) }}
+        {% if watermark.blackPath %}
+            <img src="{{ path('app_thumbnail_file', { filename: watermark.blackPath|replace({'data/upload/': ''}) }) }}" srcset="{{ path('app_thumbnail_file', { filename: watermark.blackPath|replace({'data/upload/': ''}) }) }} 1x, {{ path('app_thumbnail_file', { filename: watermark.blackPath|replace({'data/upload/': ''}) }) }} 2x" style="max-width:150px;" class="mb-3" loading="lazy" decoding="async" />
+        {% endif %}
+        {{ form_row(form.removeBlack) }}
+        {{ form_row(form.submit) }}
+    {{ form_end(form) }}
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{ path('app_home') }}">
+            <i class="bi bi-camera-reels-fill me-2"></i>
+            PhotoVibe
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent">
+            <i class="bi bi-list"></i>
+        </button>
+        <div class="offcanvas offcanvas-start offcanvas-lg" tabindex="-1" id="navbarSupportedContent">
+            <div class="offcanvas-header d-lg-none">
+                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link nav-link-1" href="{{ path('app_home') }}">{{ 'nav.home'|trans }}</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-2" href="{{ path('app_gallery') }}">{{ 'nav.gallery'|trans }}</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-4" href="{{ path('app_map') }}">{{ 'nav.map'|trans }}</a></li>
+            <li class="nav-item dropdown">
+                <a class="nav-link nav-link-90 dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ 'nav.services'|trans }}</a>
+                <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                    {% cache 'service_pages_' ~ app.request.locale %}
+                        {% set inc = 91 %}
+                        {% for service in service_pages() %}
+                            <li><a class="dropdown-item nav-link-{{ inc }}" href="{{ path('app_service_show', {'slug': service.slug}) }}">{{ service.title }}</a></li>
+                            {% set inc = inc + 1 %}
+                        {% endfor %}
+                    {% endcache %}
+                </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link nav-link-3" href="{{ path('app_contact') }}">{{ 'nav.contact'|trans }}</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-5" href="{{ path('app_about') }}">{{ 'nav.about'|trans }}</a></li>
+            {% if app.user %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle nav-link-6" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        {{ app.user.email }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item nav-link-7" href="{{ path('app_user') }}">{{ 'nav.user'|trans }}</a></li>
+                        <li><a class="dropdown-item nav-link-8" href="{{ path('app_parameters') }}">{{ 'nav.parameters'|trans }}</a></li>
+                        <li><a class="dropdown-item nav-link-9" href="{{ path('app_admin') }}">{{ 'nav.admin'|trans }}</a></li>
+                        <li><a class="dropdown-item nav-link-12" href="{{ path('app_logout') }}">{{ 'nav.logout'|trans }}</a></li>
+                    </ul>
+                </li>
+            {% else %}
+                <li class="nav-item"><a class="nav-link nav-link-10" href="{{ path('app_register') }}">{{ 'nav.register'|trans }}</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-11" href="{{ path('app_login') }}">{{ 'nav.identify'|trans }}</a></li>
+            {% endif %}
+            {% set flagMap = {
+                'en': 'fi fi-us fis',
+                'fr': 'fi fi-fr fis',
+                'de': 'fi fi-de fis',
+                'nl': 'fi fi-nl fis',
+                'bn': 'fi fi-bd fis',
+                'it': 'fi fi-it fis',
+                'es': 'fi fi-es fis'
+            } %}
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="localeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <span class="{{ flagMap[app.request.locale]|default('') }}"></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="localeDropdown">
+                    <li><a class="dropdown-item" href="{{ path('app_language_set', {'locale': 'en'}) }}"><span class="{{ flagMap['en'] }}"></span></a></li>
+                    <li><a class="dropdown-item" href="{{ path('app_language_set', {'locale': 'fr'}) }}"><span class="{{ flagMap['fr'] }}"></span></a></li>
+                    <li><a class="dropdown-item" href="{{ path('app_language_set', {'locale': 'de'}) }}"><span class="{{ flagMap['de'] }}"></span></a></li>
+                    <li><a class="dropdown-item" href="{{ path('app_language_set', {'locale': 'nl'}) }}"><span class="{{ flagMap['nl'] }}"></span></a></li>
+                    <li><a class="dropdown-item" href="{{ path('app_language_set', {'locale': 'bn'}) }}"><span class="{{ flagMap['bn'] }}"></span></a></li>
+                    <li><a class="dropdown-item" href="{{ path('app_language_set', {'locale': 'it'}) }}"><span class="{{ flagMap['it'] }}"></span></a></li>
+                    <li><a class="dropdown-item" href="{{ path('app_language_set', {'locale': 'es'}) }}"><span class="{{ flagMap['es'] }}"></span></a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <button
+                    class="nav-link btn btn-link p-0"
+                    id="themeToggle"
+                    data-theme-toggle
+                    data-label-light="{{ 'nav.switch_to_light'|trans }}"
+                    data-label-dark="{{ 'nav.switch_to_dark'|trans }}"
+                    title="{{ theme == 'dark' ? 'nav.switch_to_light'|trans : 'nav.switch_to_dark'|trans }}"
+                    aria-label="{{ theme == 'dark' ? 'nav.switch_to_light'|trans : 'nav.switch_to_dark'|trans }}"
+                >
+                    <i class="bi"></i>
+                </button>
+            </li>
+        </ul>
+            </div>
+        </div>
+    </div>
+</nav>

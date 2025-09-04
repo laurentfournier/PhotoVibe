@@ -1,0 +1,262 @@
+nav:
+  home: Home
+  photos: Photos
+  gallery: Gallery
+  services: Services
+  contact: Contact
+  map: Map
+  about: About
+  user: Account
+  parameters: Preferences
+  admin: Admin
+  register: Register
+  identify: Identify
+  logout: Logout
+  switch_to_light: "Switch to light theme"
+  switch_to_dark: "Switch to dark theme"
+
+home:
+  title: Home
+  welcome: "Welcome to this photographer's art page. Here you'll discover more about him and explore his photographic work."
+  parallax_message: "Capture the moment"
+
+about:
+  title: About
+
+contact:
+    attachments: Attach files
+    content: Content
+    email: Email
+    logs_title: "Contact logs"
+    submit: Send
+    title: Contact
+    title_field: Title
+
+photos:
+  title: Photos
+  filters: "Filters"
+  no_photos: "No photos available."
+  filter: "Filter"
+  reset: "Reset"
+  previous: "Previous"
+  next: "Next"
+  photo_alt: "Photo %id%"
+
+gallery:
+  filter: "Filter"
+  filters: "Filters"
+  loading: "Loading..."
+  no_photos: "No photos available."
+  photo_alt: "Photo %id%"
+  reset: "Reset"
+  title: Photos
+
+map:
+  title: Map
+
+parameters:
+  title: "Parameters Section"
+  intro: "Here you could configure application settings."
+  back_home: "Back to home"
+
+user:
+  title: User
+  profile_title: "User profile"
+  last_connection: "Last connection:"
+  never: Never
+  roles: "Role(s):"
+  save: Save
+  first_name: "First name"
+  last_name: "Last name"
+  email: Email
+  preferred_locale: "Preferred locale"
+  preferred_theme: "Preferred theme"
+  address_line1: "Address line 1"
+  address_line2: "Address line 2"
+  city: City
+  postal_code: "Postal code"
+  country: Country
+  password: Password
+
+login:
+  title: Login
+  email: Email
+  password: Password
+  remember_me: "Remember me"
+  submit: Login
+
+register:
+  email_intro: "Please confirm your email by clicking the link below:"
+  email_subject: "Email confirmation"
+  submit: Register
+  title: Register
+
+admin:
+  title: "Admin Hub"
+  user: User
+  users: Users
+  photos: Photos
+  statistics: Statistics
+  visits: Visits
+  informations: Informations
+  total_users: "Total users"
+  total_photos: "Total photos"
+  total_downloads: "Total downloads"
+  top_downloads: "Top downloads"
+  edit_about: "Edit About page"
+  import: Multi import
+  actions: Actions
+  file: File
+  files: Files
+  edit: Edit
+  add: Add
+  delete: Delete
+  confirm_delete: "Are you sure?"
+  about_updated: "About page updated"
+  first_name: "First name"
+  last_name: "Last name"
+  last_connection: "Last connection"
+  preferred_locale: "Preferred locale"
+  preferred_theme: "Preferred theme"
+  address_line1: "Address line 1"
+  address_line2: "Address line 2"
+  city: City
+  postal_code: "Postal code"
+  country: Country
+  roles: Roles
+  type: Type
+  location: Location
+  colorimetry: Colorimetry
+  downloads: Downloads
+  uploaded: "Upload date"
+  photo_parameters: "Photo parameters"
+  photo: Photo
+  width: Width
+  height: Height
+  types: Types
+  locations: Locations
+  colorimetries: Colorimetries
+  watermark: Watermark
+  watermark_white: "White watermark"
+  watermark_black: "Black watermark"
+  save: Save
+  tag: Tag
+  tags: Tags
+  models: Models
+  apply_bulk: "Apply to all"
+  import_soon: "Import functionality coming soon."
+  edit_home: "Edit Home page"
+  edit_services: "Edit Services"
+  edit_footer: "Edit Footer"
+  home_updated: "Home page updated"
+  mark_as_read: "Mark as read"
+  messages: Messages
+  reply: Reply
+  add_service: "Add Service"
+  delete_selected: "Delete selected"
+  select_all: "Select all"
+  edit_selected: "Edit selected"
+  update_selected: "Update selected"
+  run_tests: "Run tests"
+  select_test: "Select test"
+  all_tests: "All tests"
+  output: Output
+  errors: Errors
+  upload_image: "Upload image"
+  no_image_provided: "No image provided."
+  update_tags: "Update Tags"
+  update_tags_translations: "Update Tags Translations"
+  update: "Update"
+  confirm: "Confirm"
+  retry: "Retry"
+  redo: "Redo"
+  close_window: "Close Window"
+  connection_to_openai: "Connection to OpenAI service"
+  approved: "Approved"
+  rejected: "Rejected"
+  sending_pictures: "Sending pictures to be analyzed"
+  loading_tags: "Loading new tags in database"
+  linking_tags: "Linking tags to pictures"
+  done: "Done"
+  failed: "Failed"
+  result: "Result"
+  no_untagged_photos: "No untagged photos found."
+  all_time: "All time"
+  last_month: "Last month"
+  per_browser: "Per browser"
+  per_country: "Per country"
+  per_os: "Per OS"
+  select_date: "Select date"
+  select_period: "Select period"
+  this_month: "This month"
+  total_visits: "Total visits"
+  unknown_country: "Unknown"
+
+footer:
+  about_title: "About PhotoVibe"
+  about_text: "Integer ipsum odio, pharetra ac massa ac, pretium facilisis nibh. Donec lobortis consectetur molestie. Nullam nec diam dolor. Fusce quis viverra nunc, sit amet varius sapien."
+  links_title: "Our Links"
+  link_advertise: Advertise
+  link_support: Support
+  link_company: "Our Company"
+  link_contact: Contact
+  terms: "Terms of Use"
+  privacy: "Privacy Policy"
+  copyright: "Copyright 2025 PhotoVibe. All rights reserved."
+  designed: "Designed by"
+
+form:
+  current_password: "Current password"
+  new_password: "New password"
+
+flash:
+  contact_failed: "Email failed to send"
+  contact_sent: "Email sent"
+  email_verified: "Your email has been verified."
+  invalid_verification: "The verification link is invalid."
+  registration_check_email: "Please check your email to verify your account."
+  colorimetry_added: "Colorimetry added"
+  colorimetry_updated: "Colorimetry updated"
+  location_added: "Location added"
+  location_updated: "Location updated"
+  tag_added: "Tag added"
+  tag_updated: "Tag updated"
+  colorimetry_deleted: "Colorimetry deleted"
+  location_deleted: "Location deleted"
+  tag_deleted: "Tag deleted"
+  type_deleted: "Type deleted"
+  type_added: "Type added"
+  type_updated: "Type updated"
+  photo_added: "Photo added"
+  photos_added: "Photos added"
+  photo_updated: "Photo updated"
+  user_added: "User added"
+  user_updated: "User updated"
+  user_deleted: "User deleted"
+  photo_deleted: "Photo deleted"
+  profile_updated: "Profile updated successfully."
+  wrong_current_password: "The current password is incorrect."
+  users_deleted: "Users deleted"
+  photos_deleted: "Photos deleted"
+  photos_updated: "Photos updated"
+  colorimetries_deleted: "Colorimetries deleted"
+  locations_deleted: "Locations deleted"
+  tags_deleted: "Tags deleted"
+  types_deleted: "Types deleted"
+  watermark_updated: "Watermark updated"
+  tags_updated: "Tags updated"
+  messages_marked_read: "Messages marked as read"
+  messages_deleted: "Messages deleted"
+  reply_sent: "Reply sent"
+
+theme:
+  light: Light
+  dark: Dark
+
+role:
+  ROLE_USER: User
+  ROLE_ARTIST: Artist
+  ROLE_MODEL: Model
+  ROLE_DONATOR: Donator
+  ROLE_ADVISER: Adviser
+  ROLE_ADMINISTRATOR: Administrator

@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.informations'|trans }}{% endblock %}
+
+{% block body_class %}admin-info-page{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ 'admin.informations'|trans }}</h1>
+
+    <div class="mb-4 p-3 border">
+        <h2>Server</h2>
+        <p class="{{ usages.cpu > 75 ? 'text-danger' : '' }}">CPU: {{ usages.cpu }}%</p>
+        <p class="{{ usages.memory > 75 ? 'text-danger' : '' }}">Memory: {{ usages.memory }}%</p>
+        <p class="{{ usages.disk > 75 ? 'text-danger' : '' }}">Disk: {{ usages.disk }}%</p>
+    </div>
+
+    <div class="mb-4 p-3 border">
+        <h2>Software</h2>
+        <ul class="list-unstyled mb-0">
+        {% for name, info in software %}
+            {% if info.version %}
+                <li class="{{ info.upToDate is same as(false) ? 'text-danger' : 'text-success' }}">
+                    {{ name }}: {{ info.version }}{% if info.latest %} (latest: {{ info.latest }}){% endif %}
+                </li>
+            {% else %}
+                <li>{{ name }}: N/A</li>
+            {% endif %}
+        {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

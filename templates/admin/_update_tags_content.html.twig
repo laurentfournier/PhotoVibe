@@ -1,0 +1,37 @@
+<div class="container mt-4">
+  <h1>{{ 'admin.update_tags'|trans }}</h1>
+
+  {% if errors is defined and errors %}
+    <div class="alert alert-danger">
+      {% for item in errors|default([]) %}
+          <p class="text-muted fst-italic">{{ 'admin.photo'|trans }} {{ item.photo.id }}: {{ item.error }}</p>
+        {% endfor %}        
+    </div>
+  {% endif %}
+
+  <div class="mb-3">
+    <div class="form-control" style="height: 300px; overflow-y: scroll;">
+      {% if logs is defined %}
+        {% for log in logs %}
+          {% if log.separator is defined %}
+            <p class="text-muted fst-italic">------------------------------------------</p>
+          {% else %}
+            <p class="text-muted fst-italic">{{ log.message|trans }}: <span class="{{ log.class }}">{{ log.status|trans }}</span></p>
+          {% endif %}
+        {% endfor %}
+        {% for item in results %}
+          <p>
+            <img src="{{ path('app_thumbnail_file', { filename: item.photo.filePath|replace({'data/upload/': ''}) }) }}"
+                srcset="{{ path('app_thumbnail_file', { filename: item.photo.filePath|replace({'data/upload/': ''}) }) }} 1x, {{ path('app_thumbnail_file', { filename: item.photo.filePath|replace({'data/upload/': ''}) }) }} 2x"
+                alt="Photo {{ item.photo.id }}" style="max-width: 75px;" loading="lazy" decoding="async">
+            : {{ item.tags|join(', ') }}
+          </p>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="mb-3">
+    {% block update_tags_actions %}{% endblock %}
+  </div>
+</div>

@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+{% form_theme homeForm 'bootstrap_5_layout.html.twig' %}
+{% use 'admin/_wysiwyg.html.twig' %}
+
+{% block title %}{{ 'admin.edit_home'|trans }}{% endblock %}
+
+{% block body_class %}admin-home-page{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ 'admin.edit_home'|trans }}</h1>
+    {{ form_start(homeForm) }}
+        {{ form_row(homeForm.content) }}
+        {{ form_row(homeForm.submit) }}
+    {{ form_end(homeForm) }}
+</div>
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {{ block('wysiwyg_stylesheets') }}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ block('wysiwyg_javascripts') }}
+{% endblock %}

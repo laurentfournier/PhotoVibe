@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+{% form_theme contactForm 'bootstrap_5_layout.html.twig' %}
+
+{% block title %}{{ 'contact.title'|trans }}{% endblock %}
+
+{% block body_class %}contact-page{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+  {% for type, messages in app.flashes(['success', 'danger']) %}
+    {% for message in messages %}
+      <div class="alert alert-{{ type }}" role="alert">{{ message }}</div>
+    {% endfor %}
+  {% endfor %}
+  <h1>{{ 'contact.title'|trans }}</h1>
+  {{ form_start(contactForm) }}
+    {{ form_errors(contactForm) }}
+    {{ form_row(contactForm.title) }}
+    {{ form_row(contactForm.email) }}
+    {{ form_row(contactForm.content) }}
+    {{ form_row(contactForm.attachments) }}
+    {{ form_row(contactForm._token) }}
+    {{ form_row(contactForm.submit) }}
+  {{ form_end(contactForm, { render_rest: false }) }}
+</div>
+{% if logs %}
+  <div class="modal fade" id="contactLogsModal" tabindex="-1" aria-labelledby="contactLogsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="contactLogsModalLabel">{{ 'contact.logs_title'|trans }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'close_window'|trans }}"></button>
+        </div>
+        <div class="modal-body">
+          <div class="border rounded p-2" style="max-height: 300px; overflow-y: auto;">
+            <pre class="mb-0">{{ logs }}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const contactLogsModal = new bootstrap.Modal(document.getElementById('contactLogsModal'));
+    contactLogsModal.show();
+  </script>
+{% endif %}
+{% endblock %}
+
+{% block modals %}
+  {{ parent() }}
+  {% if logs %}
+    <div class="modal fade" id="contactLogsModal" tabindex="-1" aria-labelledby="contactLogsModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="contactLogsModalLabel">{{ 'contact.logs_title'|trans }}</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'close_window'|trans }}"></button>
+          </div>
+          <div class="modal-body">
+            <div class="border rounded p-2" style="max-height: 300px; overflow-y: auto;">
+              <pre class="mb-0">{{ logs }}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block javascripts %}
+  {{ parent() }}
+  {% if logs %}
+    <script>
+      const contactLogsModal = new bootstrap.Modal(document.getElementById('contactLogsModal'));
+      contactLogsModal.show();
+    </script>
+  {% endif %}
+{% endblock %}

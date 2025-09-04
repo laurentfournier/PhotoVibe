@@ -1,0 +1,6 @@
+{% embed 'admin/_update_tags_content.html.twig' %}
+  {% block update_tags_actions %}
+    <button type="button" class="btn btn-secondary redo-update-tags" data-url="{{ redoPath }}"{% if ids is defined %} data-ids="{{ ids|join(',') }}"{% endif %}>{{ 'admin.redo'|trans }}</button>
+    <button type="button" class="btn btn-secondary close-update-tags ms-2">{{ 'admin.close_window'|trans }}</button>
+  {% endblock %}
+{% endembed %}

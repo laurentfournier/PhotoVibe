@@ -1,0 +1,132 @@
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+    about_file_en: '%kernel.project_dir%/data/pages/about/about.en.html'
+    about_file_fr: '%kernel.project_dir%/data/pages/about/about.fr.html'
+    about_file_bn: '%kernel.project_dir%/data/pages/about/about.bn.html'
+    about_file_de: '%kernel.project_dir%/data/pages/about/about.de.html'
+    about_file_es: '%kernel.project_dir%/data/pages/about/about.es.html'
+    about_file_it: '%kernel.project_dir%/data/pages/about/about.it.html'
+    about_file_nl: '%kernel.project_dir%/data/pages/about/about.nl.html'
+    home_file_en: '%kernel.project_dir%/data/pages/home/home.en.html'
+    home_file_fr: '%kernel.project_dir%/data/pages/home/home.fr.html'
+    home_file_bn: '%kernel.project_dir%/data/pages/home/home.bn.html'
+    home_file_de: '%kernel.project_dir%/data/pages/home/home.de.html'
+    home_file_es: '%kernel.project_dir%/data/pages/home/home.es.html'
+    home_file_it: '%kernel.project_dir%/data/pages/home/home.it.html'
+    home_file_nl: '%kernel.project_dir%/data/pages/home/home.nl.html'
+    services_file: '%kernel.project_dir%/data/pages/service/services.json'
+    services_dir: '%kernel.project_dir%/data/pages/service'
+    footer_file: '%kernel.project_dir%/data/pages/footer/pages.json'
+    footer_dir: '%kernel.project_dir%/data/pages/footer'
+    openai_api_key: '%env(OPENAI_API_KEY)%'
+    openai_model: '%env(OPENAI_MODEL)%'
+    openai_base_url: '%env(OPENAI_BASE_URL)%'
+    tags_default_lang: '%env(TAGS_DEFAULT_LANG)%'
+    tags_min_items: '%env(int:TAGS_MIN_ITEMS)%'
+    tags_max_items: '%env(int:TAGS_MAX_ITEMS)%'
+    supported_locales: ['en', 'fr', 'bn', 'de', 'es', 'it', 'nl']
+    http_cache.public_patterns:
+        - '#^/$#'
+        - '#^/gallery$#'
+        - '#^/gallery/\\d+$#'
+        - '#^/photos$#'
+        - '#^/photos/\\d+$#'
+    http_cache.shared_max_age: 3600
+    http_cache.client_max_age: 3600
+    app.writable_roots:
+        - '%kernel.project_dir%/data'
+        - '%kernel.project_dir%/public/uploads'
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+        public: false
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    # Controllers (optionnel)
+    App\Controller\:
+        resource: '../src/Controller/'
+        tags: ['controller.service_arguments']
+
+    # FilesystemHelper avec racines autorisées
+    App\Service\FilesystemHelper:
+        arguments:
+            $allowedRoots: '%app.writable_roots%'
+
+    # FooterManager: NOM D'ARGUMENTS EXACTS + service pour $fs
+    App\Service\FooterManager:
+        arguments:
+            $pagesDir: '%kernel.project_dir%/data/pages/footer'
+            $fs: '@App\Service\FilesystemHelper'
+
+    # ServiceManager: idem
+    App\Service\ServiceManager:
+        arguments:
+            $pagesDir: '%kernel.project_dir%/data/pages/service'
+            $fs: '@App\Service\FilesystemHelper'
+
+    App\Twig\ServicesExtension:
+        tags: ['twig.extension']
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones
+
+    App\Service\ImageTagService:
+        arguments:
+            $openAiApiKey: '%env(OPENAI_API_KEY)%'
+
+    App\Service\ImageTagger:
+        arguments:
+            $apiKey: '%openai_api_key%'
+            $model: '%openai_model%'
+            $baseUrl: '%openai_base_url%'
+            $minItems: '%tags_min_items%'
+            $maxItems: '%tags_max_items%'
+            $defaultLang: '%tags_default_lang%'
+        bind:
+            $http: '@http_client'
+
+    App\Service\TagManager:
+        arguments:
+            $supportedLocales: '%supported_locales%'
+            $defaultLocale: '%tags_default_lang%'
+
+    App\Service\TagTranslationUpdater:
+        arguments:
+            $supportedLocales: '%supported_locales%'
+
+    App\Command\TranslateMissingTagsCommand:
+        arguments:
+            $supportedLocales: '%supported_locales%'
+
+    App\Service\ChatGptClient:
+        arguments:
+            $openAiApiKey: '%env(OPENAI_API_KEY)%'
+
+    App\Service\ChatGptClientInterface: '@App\Service\ChatGptClient'
+
+    App\Infrastructure\Mailer\MailerSentLogger:
+        tags: ['kernel.event_subscriber']
+
+
+
+    App\EventSubscriber\HttpCacheSubscriber:
+        arguments:
+            $publicPatterns: '%http_cache.public_patterns%'
+            $sharedMaxAge: '%http_cache.shared_max_age%'
+            $clientMaxAge: '%http_cache.client_max_age%'
+        tags: ['kernel.event_subscriber']

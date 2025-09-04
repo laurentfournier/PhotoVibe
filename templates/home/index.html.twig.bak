@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ 'home.title'|trans }}{% endblock %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block body %}
+  <div class="container text-center mt-5">
+    <img src="{{ asset('img/PhotoVibe_Long.png') }}"
+      srcset="{{ asset('img/PhotoVibe_Long.png') }} 1x, {{ asset('img/PhotoVibe_Long.png') }} 2x"
+      alt="PhotoVibe logo"
+      class="img-fluid mb-4 d-none d-sm-block"
+      loading="lazy"
+      decoding="async"
+      width="1344"
+      height="768">
+    <img src="{{ asset('img/PhotoVibe_Square.png') }}"
+      srcset="{{ asset('img/PhotoVibe_Square.png') }} 1x, {{ asset('img/PhotoVibe_Square.png') }} 2x"
+      alt="PhotoVibe logo"
+      class="img-fluid mb-4 d-block d-sm-none"
+      loading="lazy"
+      decoding="async"
+      width="1024"
+      height="1024">
+    <p class="lead">{{ homeContent|raw }}</p>
+  </div>
+
+  <div class="container mt-4">
+    <div id="homeCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        {% cache 'home_carousel_' ~ app.request.locale %}
+          {% for photo in photos %}
+            <div class="carousel-item{% if loop.first %} active{% endif %}">
+              <img
+                src="{{ path('app_thumbnail_file', { filename: photo.filePath|replace({'data/upload/': ''}), max: 1280 }) }}"
+                srcset="{{ path('app_thumbnail_file', { filename: photo.filePath|replace({'data/upload/': ''}), max: 1280 }) }} 1x, {{ path('app_uploaded_file', { filename: photo.filePath|replace({'data/upload/': ''}) }) }} 2x"
+                sizes="100vw"
+                class="d-block w-100"
+                alt="{{ 'photos.photo_alt'|trans({'%id%': photo.id}) }}"
+                loading="lazy"
+                decoding="async">
+            </div>
+          {% endfor %}
+        {% endcache %}
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">{{ 'photos.previous'|trans }}</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">{{ 'photos.next'|trans }}</span>
+      </button>
+    </div>
+  </div>
+{% endblock %}
+

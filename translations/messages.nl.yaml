@@ -1,0 +1,263 @@
+nav:
+  home: Startpagina
+  photos: "Foto's"
+  services: Diensten
+  contact: Contact
+  map: Kaart
+  about: Over
+  user: Account
+  parameters: Voorkeuren
+  admin: Admin
+  register: Registreren
+  identify: Inloggen
+  logout: Afmelden
+  switch_to_light: "Schakel naar lichte modus"
+  switch_to_dark: "Schakel naar donkere modus"
+
+home:
+  title: Startpagina
+  welcome: "Welkom op de kunstpagina van deze fotograaf. Hier ontdek je meer over hem en verken je zijn fotografische werk."
+  parallax_message: "Leg het moment vast"
+
+about:
+  title: Over
+
+
+contact:
+  attachments: "Bestanden toevoegen"
+  content: Inhoud
+  email: "E-mail"
+  logs_title: "Contactlogs"
+  submit: Verzenden
+  title: Contact
+  title_field: Titel
+
+gallery:
+  filter: "Filteren"
+  filters: "Filters"
+  loading: "Laden..."
+  no_photos: "Geen foto's beschikbaar."
+  photo_alt: "Foto %id%"
+  reset: "Resetten"
+  title: "Foto's"
+
+photos:
+  title: "Foto's"
+  filters: "Filters"
+  no_photos: "Geen foto's beschikbaar."
+  filter: "Filteren"
+  reset: "Resetten"
+  previous: "Vorige"
+  next: "Volgende"
+  photo_alt: "Foto %id%"
+
+
+map:
+  title: Kaart
+
+parameters:
+  title: "Parametersectie"
+  intro: "Hier kun je applicatie-instellingen configureren."
+  back_home: "Terug naar home"
+
+user:
+  title: Gebruiker
+  profile_title: "Gebruikersprofiel"
+  last_connection: "Laatste verbinding:"
+  never: Nooit
+  roles: "Rol(len):"
+  save: Opslaan
+  first_name: "Voornaam"
+  last_name: "Achternaam"
+  email: "E-mail"
+  preferred_locale: "Voorkeurstaal"
+  preferred_theme: "Voorkeursthema"
+  address_line1: "Adresregel 1"
+  address_line2: "Adresregel 2"
+  city: Stad
+  postal_code: "Postcode"
+  country: Land
+  password: Wachtwoord
+
+login:
+  title: Inloggen
+  email: "E-mail"
+  password: Wachtwoord
+  remember_me: "Onthoud mij"
+  submit: Inloggen
+
+register:
+  email_intro: "Bevestig je e-mail door op de onderstaande link te klikken:"
+  email_subject: "E-mailbevestiging"
+  submit: Registreren
+  title: Registreren
+
+admin:
+  title: "Beheercentrum"
+  user: Gebruiker
+  users: Gebruikers
+  photos: "Foto's"
+  statistics: Statistieken
+  visits: Bezoeken
+  informations: Informations
+  total_users: "Totaal gebruikers"
+  total_photos: "Totaal foto's"
+  total_downloads: "Totaal downloads"
+  top_downloads: "Meest gedownload"
+  edit_about: "Over-pagina bewerken"
+  import: "Meervoudige import"
+  actions: Acties
+  file: Bestand
+  files: Bestanden
+  edit: Bewerken
+  add: Toevoegen
+  delete: Verwijderen
+  confirm_delete: "Weet je het zeker?"
+  about_updated: "Over-pagina bijgewerkt"
+  first_name: "Voornaam"
+  last_name: "Achternaam"
+  last_connection: "Laatste verbinding"
+  preferred_locale: "Voorkeurstaal"
+  preferred_theme: "Voorkeursthema"
+  address_line1: "Adresregel 1"
+  address_line2: "Adresregel 2"
+  city: Stad
+  postal_code: "Postcode"
+  country: Land
+  roles: Rollen
+  type: Type
+  location: Locatie
+  colorimetry: Colorimetrie
+  downloads: Downloads
+  uploaded: "Uploaddatum"
+  photo_parameters: "Fotoparameters"
+  photo: Foto
+  width: Breedte
+  height: Hoogte
+  types: Typen
+  locations: Locaties
+  colorimetries: Colorimetrieën
+  tag: Label
+  tags: Labels
+  models: Modellen
+  apply_bulk: "Op alles toepassen"
+  watermark: Watermerk
+  watermark_white: "Wit watermerk"
+  watermark_black: "Zwart watermerk"
+  save: Opslaan
+  import_soon: "Importfunctie binnenkort beschikbaar."
+  edit_home: "Startpagina bewerken"
+  edit_services: "Diensten bewerken"
+  edit_footer: "Footer bewerken"
+  home_updated: "Startpagina bijgewerkt"
+  mark_as_read: "Markeer als gelezen"
+  messages: Berichten
+  reply: Beantwoorden
+  add_service: "Dienst toevoegen"
+  delete_selected: "Selectie verwijderen"
+  select_all: "Alles selecteren"
+  edit_selected: "Selectie bewerken"
+  update_selected: "Selectie bijwerken"
+  run_tests: "Tests uitvoeren"
+  select_test: "Test selecteren"
+  all_tests: "Alle tests"
+  output: Uitvoer
+  errors: Fouten
+  upload_image: "Afbeelding uploaden"
+  no_image_provided: "Geen afbeelding opgegeven."
+  update_tags: "Tags bijwerken"
+  update_tags_translations: "Tags-vertalingen bijwerken"
+  update: "Bijwerken"
+  confirm: "Bevestigen"
+  retry: "Opnieuw proberen"
+  redo: "Opnieuw"
+  close_window: "Venster sluiten"
+  connection_to_openai: "Verbinding met OpenAI-service"
+  approved: "Goedgekeurd"
+  rejected: "Afgewezen"
+  sending_pictures: "Afbeeldingen verzenden voor analyse"
+  loading_tags: "Nieuwe tags in database laden"
+  linking_tags: "Tags koppelen aan afbeeldingen"
+  done: "Voltooid"
+  failed: "Mislukt"
+  result: "Resultaat"
+  no_untagged_photos: "Geen ongetagde foto's gevonden."
+  all_time: "Altijd"
+  last_month: "Afgelopen maand"
+  per_browser: "Per browser"
+  per_country: "Per land"
+  per_os: "Per OS"
+  select_date: "Selecteer datum"
+  select_period: "Selecteer periode"
+  this_month: "Deze maand"
+  total_visits: "Totaal bezoeken"
+  unknown_country: "Onbekend"
+
+footer:
+  about_title: "Over PhotoVibe"
+  about_text: "Integer ipsum odio, pharetra ac massa ac, pretium facilisis nibh. Donec lobortis consectetur molestie. Nullam nec diam dolor. Fusce quis viverra nunc, sit amet varius sapien."
+  links_title: "Onze links"
+  link_advertise: Adverteren
+  link_support: Ondersteuning
+  link_company: "Ons bedrijf"
+  link_contact: Contact
+  terms: "Gebruiksvoorwaarden"
+  privacy: "Privacybeleid"
+  copyright: "Copyright 2025 PhotoVibe. Alle rechten voorbehouden."
+  designed: "Ontworpen door"
+
+form:
+  current_password: "Huidig wachtwoord"
+  new_password: "Nieuw wachtwoord"
+
+flash:
+  colorimetry_added: "Colorimetrie toegevoegd"
+  colorimetry_deleted: "Colorimetrie verwijderd"
+  colorimetry_updated: "Colorimetrie bijgewerkt"
+  contact_failed: "E-mail verzenden mislukt"
+  contact_sent: "E-mail verzonden"
+  email_verified: "Je e-mail is geverifieerd."
+  invalid_verification: "De verificatielink is ongeldig."
+  location_added: "Locatie toegevoegd"
+  location_deleted: "Locatie verwijderd"
+  location_updated: "Locatie bijgewerkt"
+  photo_added: "Foto toegevoegd"
+  photo_deleted: "Foto verwijderd"
+  photo_updated: "Foto bijgewerkt"
+  photos_added: "Foto's toegevoegd"
+  profile_updated: "Profiel succesvol bijgewerkt."
+  registration_check_email: "Controleer je e-mail om je account te verifiëren."
+  tag_added: "Label toegevoegd"
+  tag_deleted: "Label verwijderd"
+  tag_updated: "Label bijgewerkt"
+  type_added: "Type toegevoegd"
+  type_deleted: "Type verwijderd"
+  type_updated: "Type bijgewerkt"
+  user_added: "Gebruiker toegevoegd"
+  user_deleted: "Gebruiker verwijderd"
+  user_updated: "Gebruiker bijgewerkt"
+  wrong_current_password: "Het huidige wachtwoord is onjuist."
+  users_deleted: "Gebruikers verwijderd"
+  photos_deleted: "Foto's verwijderd"
+  photos_updated: "Foto's bijgewerkt"
+  colorimetries_deleted: "Colorimetrieën verwijderd"
+  locations_deleted: "Locaties verwijderd"
+  tags_deleted: "Labels verwijderd"
+  types_deleted: "Typen verwijderd"
+  watermark_updated: "Watermerk bijgewerkt"
+  tags_updated: "Tags bijgewerkt"
+  messages_marked_read: "Berichten gemarkeerd als gelezen"
+  messages_deleted: "Berichten verwijderd"
+  reply_sent: "Antwoord verzonden"
+
+theme:
+  light: Licht
+  dark: Donker
+
+role:
+  ROLE_USER: Gebruiker
+  ROLE_ARTIST: Kunstenaar
+  ROLE_MODEL: Model
+  ROLE_DONATOR: Donateur
+  ROLE_ADVISER: Adviseur
+  ROLE_ADMINISTRATOR: Beheerder

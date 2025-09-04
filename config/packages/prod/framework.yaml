@@ -1,0 +1,5 @@
+framework:
+  trusted_hosts:
+    - '^(?:www\.)?laurent-fournier\.be$'
+    - '^127\.0\.0\.1$'
+    - '^localhost$'

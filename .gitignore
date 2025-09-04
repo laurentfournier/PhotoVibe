@@ -1,0 +1,50 @@
+# Symfony caches, logs & data
+/assets/vendor/
+/var/
+/vendor/
+/data/thumb/
+/data/upload/
+
+# Environment files (keep secrets out of Git)
+.env
+.env.bkp
+.env.local
+.env.*.local
+
+# Keep only example env files for documentation
+!.env.example
+!.env.test
+
+# PHPUnit
+/phpunit.xml
+/phpunit.xml.dist
+.phpunit.result.cache
+/build/
+coverage/
+
+# IDE & OS files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+
+# Node / Frontend
+/node_modules/
+/public/assets/
+/public/build/        
+/public/prom_fpm_metrics.php
+/public/prom_fpm_metrics_v2.php
+/public/prom_metrics.php
+/yarn-error.log
+npm-debug.log
+
+# Symfony Encore temporary files
+/.cache-loader/
+
+# Composer lock is versioned
+# Do NOT ignore composer.lock or symfony.lock
+# composer.json and symfony.lock should be committed
+
+###> liip/imagine-bundle ###
+/public/media/cache/
+###< liip/imagine-bundle ###

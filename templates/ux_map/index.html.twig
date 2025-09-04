@@ -1,0 +1,81 @@
+{# templates/ux_map/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'map.title'|trans }}{% endblock %}
+{% block body_class %}map-page{% endblock %}
+
+{% block body %}
+{% cache 'map_body_' ~ app.request.locale %}
+<div class="container mt-4">
+    <h1>{{ 'map.title'|trans }}</h1>
+    <div
+      id="map"
+      data-controller="map"
+      data-map-center-value="[50.8503,4.3517]"
+      data-map-zoom-value="12"
+      data-map-tiles-value="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      data-map-attribution-value="&copy; OpenStreetMap contributors"
+      data-map-photos-value="{{ photos|json_encode|e('html_attr') }}"
+      data-map-watermark-white-value="{{ watermark and watermark.whitePath ? path('app_uploaded_file', { filename: watermark.whitePath|replace({'data/upload/': ''}) }) : '' }}"
+      data-map-watermark-black-value="{{ watermark and watermark.blackPath ? path('app_uploaded_file', { filename: watermark.blackPath|replace({'data/upload/': ''}) }) : '' }}"
+      data-map-register-download-url-value="{{ path('app_gallery_download', {'id': 0}) }}"
+      style="height:1024px"
+    ></div>
+</div>
+<br><br>
+{% endcache %}
+{% endblock %}
+
+{% block modals %}
+    <div class="modal fade" id="downloadModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Download or Share</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="downloadThumbnail" src="" alt="Thumbnail" class="img-fluid mb-3" loading="lazy" decoding="async">
+                    <div class="d-none d-md-block mb-3">
+                        <p class="mb-2">Download sizes:</p>
+                        <div class="btn-group" role="group">
+                            <a href="#" class="btn btn-primary download-size" data-size="original">Original</a>
+                            <a href="#" class="btn btn-primary download-size" data-size="1920">1920px</a>
+                            <a href="#" class="btn btn-primary download-size" data-size="1280">1280px</a>
+                            <a href="#" class="btn btn-primary download-size" data-size="640">640px</a>
+                        </div>
+                    </div>
+                    <div class="d-md-none mb-3">
+                        <div id="cropContainer" class="crop-container mb-3 d-none">
+                            <img id="cropImage" src="" alt="Crop preview" loading="lazy" decoding="async" />
+                        </div>
+                        <label for="cropSelect" class="form-label">Choose format</label>
+                        <select id="cropSelect" class="form-select mb-3">
+                            <option value="original">Original</option>
+                            <option value="smartphone">Smartphone 1080x1920</option>
+                        </select>
+                        <button id="mobileDownloadBtn" class="btn btn-primary">Download</button>
+                    </div>
+                    <p class="mb-2">Share:</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a id="shareEmail" href="#" class="btn btn-outline-secondary">Email</a>
+                        <a id="shareFacebook" href="#" class="btn btn-outline-secondary">Facebook</a>
+                        <a id="shareInstagram" href="#" class="btn btn-outline-secondary">Instagram</a>
+                    <a id="shareTwitter" href="#" class="btn btn-outline-secondary">Twitter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block stylesheets %}
+  {{ parent() }}
+  {# Keep Leaflet CSS via CDN or via Encore; either is fine #}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    .photo-popup .leaflet-popup-content { margin:0; width:auto!important; padding:0; }
+    .photo-popup .leaflet-popup-content img { display:block; }
+  </style>
+{% endblock %}

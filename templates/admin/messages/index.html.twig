@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.messages'|trans }}{% endblock %}
+
+{% block body %}
+  <div class="container mt-4">
+    <h1>{{ 'admin.messages'|trans }}</h1>
+    <div class="row">
+      <div class="col-md-4">
+        <form method="post" id="messages-form">
+          <div class="mb-2">
+            <button type="submit" formaction="{{ path('admin_dashboard_messages_mark_read') }}" class="btn btn-secondary btn-sm">{{ 'admin.mark_as_read'|trans }}</button>
+            <button type="submit" formaction="{{ path('admin_dashboard_messages_delete') }}" class="btn btn-danger btn-sm">{{ 'admin.delete_selected'|trans }}</button>
+          </div>
+          <div class="list-group">
+            <label class="list-group-item">
+              <input type="checkbox" id="select-all"> {{ 'admin.select_all'|trans }}
+            </label>
+            {% for message in messages %}
+              <label class="list-group-item d-flex justify-content-between align-items-start">
+                <div>
+                  <input type="checkbox" name="ids[]" value="{{ message.id }}" class="message-checkbox">
+                  <a href="{{ path('admin_dashboard_messages', {id: message.id}) }}" class="ms-2 {% if not message.isRead %}fw-bold{% endif %}">{{ message.subject }}</a>
+                </div>
+                <small>{{ message.createdAt|date('Y-m-d H:i') }}</small>
+              </label>
+            {% endfor %}
+          </div>
+        </form>
+      </div>
+      <div class="col-md-8">
+        {% if current %}
+          <div class="border p-3" style="height:400px; overflow-y:auto;">
+            <p><strong>{{ current.senderEmail }}</strong> - {{ current.createdAt|date('Y-m-d H:i') }}</p>
+            <p>{{ current.content|nl2br }}</p>
+            {% if current.attachments %}
+              <ul>
+                {% for file in current.attachments %}
+                  <li><a href="{{ asset(file.path) }}" target="_blank">{{ file.name }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+          <form method="post" action="{{ path('admin_dashboard_messages_reply', {id: current.id}) }}" class="mt-3">
+            <div class="mb-2">
+              <textarea name="content" class="form-control" required></textarea>
+            </div>
+            <button class="btn btn-primary">{{ 'admin.reply'|trans }}</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <br><br>
+  <script>
+    document.getElementById('select-all').addEventListener('change', function () {
+      document.querySelectorAll('#messages-form .message-checkbox').forEach(cb => cb.checked = this.checked);
+    });
+  </script>
+{% endblock %}

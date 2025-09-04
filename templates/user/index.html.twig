@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+{% form_theme profileForm 'bootstrap_5_layout.html.twig' %}
+
+{% block title %}{{ 'user.title'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ 'user.profile_title'|trans }}</h1>
+
+    <div class="mb-3">
+        <strong>{{ 'user.last_connection'|trans }}</strong>
+        {{ app.user.lastConnection ? app.user.lastConnection|date('Y-m-d H:i') : ('user.never'|trans) }}
+    </div>
+    <div class="mb-3">
+        <strong>{{ 'user.roles'|trans }}</strong>
+        {% for role in app.user.roles %}
+            {{ ('role.' ~ role)|trans }}{% if not loop.last %}, {% endif %}
+        {% endfor %}
+    </div>
+
+    {{ form_start(profileForm) }}
+        {{ form_row(profileForm.fName) }}
+        {{ form_row(profileForm.lName) }}
+        {{ form_row(profileForm.email) }}
+        {{ form_row(profileForm.addressLine1) }}
+        {{ form_row(profileForm.addressLine2) }}
+        {{ form_row(profileForm.city) }}
+        {{ form_row(profileForm.postalCode) }}
+        {{ form_row(profileForm.country) }}
+        {{ form_row(profileForm.currentPassword) }}
+        {{ form_row(profileForm.plainPassword) }}
+        {{ form_row(profileForm.submit, {'label': 'user.save'|trans}) }}
+    {{ form_end(profileForm) }}
+</div>
+{% endblock %}

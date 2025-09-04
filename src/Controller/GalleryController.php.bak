@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+
+class GalleryController extends AbstractController
+{
+    /**
+     * Displays the gallery page.
+     */
+    #[Route('/gallery', name: 'gallery', methods: ['GET'])]
+    #[Cache(public: true, maxage: 600, smaxage: 600)]
+    public function index(): Response
+    {
+        $html = $this->renderView('gallery/index.html.twig', [
+            'images' => [],
+        ]);
+
+        return new Response($html);
+    }
+}

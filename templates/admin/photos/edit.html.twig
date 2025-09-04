@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+{% form_theme editForm 'bootstrap_5_layout.html.twig' %}
+
+{% set action = editForm.vars.value.id ? 'admin.edit'|trans : 'admin.add'|trans %}
+{% block title %}{{ action }} {{ 'admin.photos'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ action }} {{ 'admin.photos'|trans }}</h1>
+    {{ form_start(editForm) }}
+        {{ form_widget(editForm.filePath) }}
+        {{ form_row(editForm.file) }}
+        {{ form_row(editForm.type) }}
+        {{ form_row(editForm.location) }}
+        {{ form_row(editForm.city) }}
+        {{ form_row(editForm.colorimetry) }}
+        {{ form_row(editForm.watermarkColor) }}
+        {{ form_row(editForm.tags) }}
+        <div class="mb-3">
+            {{ form_label(editForm.models) }}
+            <div class="dropdown w-100" data-bs-auto-close="outside">
+                <button class="btn btn-outline-secondary dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+                    {{ 'admin.models'|trans }}
+                </button>
+                <div class="dropdown-menu w-100 p-2">
+                    {{ form_widget(editForm.models) }}
+                </div>
+            </div>
+            {{ form_errors(editForm.models) }}
+        </div>
+        {{ form_row(editForm.downloadCount) }}
+        {{ form_row(editForm.uploadDate) }}
+        {{ form_row(editForm.submit) }}
+    {{ form_end(editForm) }}
+</div>
+{% endblock %}

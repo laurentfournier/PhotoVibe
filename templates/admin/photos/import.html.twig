@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+{% block title %}{{ 'admin.import'|trans }} {{ 'admin.photos'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ 'admin.import'|trans }} {{ 'admin.photos'|trans }}</h1>
+    {{ form_start(form) }}
+        {{ form_row(form.files) }}
+        {{ form_row(form.submit) }}
+    {{ form_end(form) }}
+</div>
+{% endblock %}

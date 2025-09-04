@@ -1,0 +1,263 @@
+nav:
+  home: হোম
+  photos: ছবি
+  services: সেবা
+  contact: যোগাযোগ
+  map: মানচিত্র
+  about: সম্পর্কে
+  user: অ্যাকাউন্ট
+  parameters: পছন্দসমূহ
+  admin: অ্যাডমিন
+  register: নিবন্ধন
+  identify: লগইন
+  logout: লগআউট
+  switch_to_light: "লাইট থিমে যান"
+  switch_to_dark: "ডার্ক থিমে যান"
+
+home:
+  title: হোম
+  welcome: "এই ফটোগ্রাফারের শিল্প পৃষ্ঠায় আপনাকে স্বাগতম। এখানে আপনি তার সম্পর্কে আরও জানতে পারবেন এবং তার আলোকচিত্র কাজ অন্বেষণ করতে পারবেন।"
+  parallax_message: "মুহূর্তটি ধরুন"
+
+about:
+  title: সম্পর্কে
+
+
+contact:
+  attachments: "ফাইল সংযুক্ত করুন"
+  content: বিষয়বস্তু
+  email: ইমেইল
+  logs_title: "যোগাযোগ লগ"
+  submit: পাঠান
+  title: যোগাযোগ
+  title_field: শিরোনাম
+
+gallery:
+  filter: "ফিল্টার"
+  filters: "ফিল্টারসমূহ"
+  loading: "লোড হচ্ছে..."
+  no_photos: "কোন ছবি উপলব্ধ নেই।"
+  photo_alt: "ছবি %id%"
+  reset: "রিসেট"
+  title: ছবি
+
+photos:
+  title: ছবি
+  filters: "ফিল্টারসমূহ"
+  no_photos: "কোন ছবি উপলব্ধ নেই।"
+  filter: "ফিল্টার"
+  reset: "রিসেট"
+  previous: "পূর্ববর্তী"
+  next: "পরবর্তী"
+  photo_alt: "ছবি %id%"
+
+
+map:
+  title: মানচিত্র
+
+parameters:
+  title: "প্যারামিটার বিভাগ"
+  intro: "এখানে আপনি অ্যাপ্লিকেশনের সেটিংস কনফিগার করতে পারেন।"
+  back_home: "হোমে ফিরে যান"
+
+user:
+  title: ব্যবহারকারী
+  profile_title: "ব্যবহারকারী প্রোফাইল"
+  last_connection: "সর্বশেষ সংযোগ:"
+  never: কখনও নয়
+  roles: "ভূমিকা(সমূহ):"
+  save: সংরক্ষণ
+  first_name: "প্রথম নাম"
+  last_name: "শেষ নাম"
+  email: ইমেল
+  preferred_locale: "পছন্দের ভাষা"
+  preferred_theme: "পছন্দের থিম"
+  address_line1: "ঠিকানা লাইন ১"
+  address_line2: "ঠিকানা লাইন ২"
+  city: শহর
+  postal_code: "পোস্ট কোড"
+  country: দেশ
+  password: পাসওয়ার্ড
+
+login:
+  title: লগইন
+  email: ইমেল
+  password: পাসওয়ার্ড
+  remember_me: "মনে রাখুন"
+  submit: লগইন
+
+register:
+  email_intro: "দয়া করে নিচের লিঙ্কে ক্লিক করে আপনার ইমেল নিশ্চিত করুন:"
+  email_subject: "ইমেল নিশ্চিতকরণ"
+  submit: নিবন্ধন
+  title: নিবন্ধন
+
+admin:
+  title: "অ্যাডমিন হাব"
+  user: ব্যবহারকারী
+  users: ব্যবহারকারীগণ
+  photos: ছবি
+  statistics: "পরিসংখ্যান"
+  visits: "পরিদর্শন"
+  informations: Informations
+  total_users: "মোট ব্যবহারকারী"
+  total_photos: "মোট ছবি"
+  total_downloads: "মোট ডাউনলোড"
+  top_downloads: "সর্বাধিক ডাউনলোড"
+  edit_about: "\"সম্পর্কে\" পৃষ্ঠা সম্পাদনা করুন"
+  import: "মাল্টি ইমপোর্ট"
+  actions: কার্যাবলী
+  file: ফাইল
+  files: ফাইলসমূহ
+  edit: সম্পাদনা
+  add: যোগ করুন
+  delete: "মুছে ফেলুন"
+  confirm_delete: "আপনি কি নিশ্চিত?"
+  about_updated: "\"সম্পর্কে\" পৃষ্ঠা আপডেট হয়েছে"
+  first_name: "প্রথম নাম"
+  last_name: "শেষ নাম"
+  last_connection: "সর্বশেষ সংযোগ"
+  preferred_locale: "পছন্দের ভাষা"
+  preferred_theme: "পছন্দের থিম"
+  address_line1: "ঠিকানা লাইন ১"
+  address_line2: "ঠিকানা লাইন ২"
+  city: শহর
+  postal_code: "পোস্ট কোড"
+  country: দেশ
+  roles: ভূমিকা
+  type: প্রকার
+  location: অবস্থান
+  colorimetry: রংমাত্রা
+  downloads: ডাউনলোড
+  uploaded: "আপলোডের তারিখ"
+  photo_parameters: "ছবির প্যারামিটার"
+  photo: "ছবি"
+  width: "প্রস্থ"
+  height: "উচ্চতা"
+  types: প্রকারসমূহ
+  locations: অবস্থানসমূহ
+  colorimetries: রংমাত্রাসমূহ
+  tag: ট্যাগ
+  tags: ট্যাগসমূহ
+  models: মডেলসমূহ
+  apply_bulk: "সবগুলোতে প্রয়োগ করুন"
+  watermark: "ওয়াটারমার্ক"
+  watermark_white: "সাদা ওয়াটারমার্ক"
+  watermark_black: "কালো ওয়াটারমার্ক"
+  save: "সংরক্ষণ করুন"
+  import_soon: "ইমপোর্ট ফাংশন শীঘ্রই আসছে।"
+  edit_home: "হোম পৃষ্ঠা সম্পাদনা করুন"
+  edit_services: "সেবা সম্পাদনা করুন"
+  edit_footer: "পাদলেখ সম্পাদনা করুন"
+  home_updated: "হোম পৃষ্ঠা আপডেট হয়েছে"
+  mark_as_read: "Mark as read"
+  messages: "Messages"
+  reply: "Reply"
+  add_service: "সেবা যোগ করুন"
+  delete_selected: "নির্বাচিতগুলো মুছে ফেলুন"
+  select_all: "Select all"
+  edit_selected: "নির্বাচিতগুলো সম্পাদনা করুন"
+  update_selected: "নির্বাচিতগুলো আপডেট করুন"
+  run_tests: "পরীক্ষা চালান"
+  select_test: "পরীক্ষা নির্বাচন করুন"
+  all_tests: "সমস্ত পরীক্ষা"
+  output: "আউটপুট"
+  errors: "ত্রুটি"
+  upload_image: "ছবি আপলোড করুন"
+  no_image_provided: "কোনও ছবি প্রদান করা হয়নি।"
+  update_tags: "ট্যাগ হালনাগাদ"
+  update_tags_translations: "ট্যাগ অনুবাদ আপডেট করুন"
+  update: "আপডেট"
+  confirm: "নিশ্চিত করুন"
+  retry: "পুনরায় চেষ্টা করুন"
+  redo: "পুনরায় করুন"
+  close_window: "উইন্ডো বন্ধ করুন"
+  connection_to_openai: "OpenAI সেবার সাথে সংযোগ"
+  approved: "অনুমোদিত"
+  rejected: "বাতিল"
+  sending_pictures: "ছবি বিশ্লেষণের জন্য পাঠানো হচ্ছে"
+  loading_tags: "নতুন ট্যাগ ডেটাবেসে লোড করা হচ্ছে"
+  linking_tags: "প্রত্যেক ট্যাগ ছবির সাথে যুক্ত করা হচ্ছে"
+  done: "সম্পন্ন"
+  failed: "ব্যর্থ"
+  result: "ফলাফল"
+  no_untagged_photos: "কোনও অবট্যাগড ছবি পাওয়া যায়নি।"
+  all_time: "সর্বসময়"
+  last_month: "গত মাস"
+  per_browser: "ব্রাউজার অনুযায়ী"
+  per_country: "দেশ অনুযায়ী"
+  per_os: "OS অনুযায়ী"
+  select_date: "তারিখ নির্বাচন করুন"
+  select_period: "সময় নির্বাচন করুন"
+  this_month: "এই মাস"
+  total_visits: "মোট পরিদর্শন"
+  unknown_country: "অজানা"
+
+footer:
+  about_title: "PhotoVibe সম্পর্কে"
+  about_text: "Integer ipsum odio, pharetra ac massa ac, pretium facilisis nibh. Donec lobortis consectetur molestie. Nullam nec diam dolor. Fusce quis viverra nunc, sit amet varius sapien."
+  links_title: "আমাদের লিংকসমূহ"
+  link_advertise: বিজ্ঞাপন
+  link_support: সহায়তা
+  link_company: "আমাদের কোম্পানি"
+  link_contact: যোগাযোগ
+  terms: "ব্যবহারের শর্তাবলী"
+  privacy: "গোপনীয়তা নীতি"
+  copyright: "কপিরাইট ২০২৫ PhotoVibe. সর্বস্বত্ব সংরক্ষিত।"
+  designed: "ডিজাইন করেছেন"
+
+form:
+  current_password: "বর্তমান পাসওয়ার্ড"
+  new_password: "নতুন পাসওয়ার্ড"
+
+flash:
+  colorimetry_added: "রংমাত্রা যোগ হয়েছে"
+  colorimetry_deleted: "রংমাত্রা মুছে ফেলা হয়েছে"
+  colorimetry_updated: "রংমাত্রা আপডেট হয়েছে"
+  contact_failed: "ইমেল পাঠানো যায়নি"
+  contact_sent: "ইমেল পাঠানো হয়েছে"
+  email_verified: "আপনার ইমেল যাচাই করা হয়েছে।"
+  invalid_verification: "যাচাইকরণ লিঙ্কটি অবৈধ।"
+  location_added: "অবস্থান যোগ হয়েছে"
+  location_deleted: "অবস্থান মুছে ফেলা হয়েছে"
+  location_updated: "অবস্থান আপডেট হয়েছে"
+  photo_added: "ছবি যোগ হয়েছে"
+  photo_deleted: "ছবি মুছে ফেলা হয়েছে"
+  photo_updated: "ছবি আপডেট হয়েছে"
+  photos_added: "ছবি যোগ হয়েছে"
+  profile_updated: "প্রোফাইল সফলভাবে আপডেট হয়েছে।"
+  registration_check_email: "আপনার অ্যাকাউন্ট যাচাই করতে ইমেল চেক করুন।"
+  tag_added: "ট্যাগ যোগ হয়েছে"
+  tag_deleted: "ট্যাগ মুছে ফেলা হয়েছে"
+  tag_updated: "ট্যাগ আপডেট হয়েছে"
+  type_added: "প্রকার যোগ হয়েছে"
+  type_deleted: "প্রকার মুছে ফেলা হয়েছে"
+  type_updated: "প্রকার আপডেট হয়েছে"
+  user_added: "ব্যবহারকারী যোগ হয়েছে"
+  user_deleted: "ব্যবহারকারী মুছে ফেলা হয়েছে"
+  user_updated: "ব্যবহারকারী আপডেট হয়েছে"
+  wrong_current_password: "বর্তমান পাসওয়ার্ডটি সঠিক নয়।"
+  users_deleted: "ব্যবহারকারীদের মুছে ফেলা হয়েছে"
+  photos_deleted: "ছবি মুছে ফেলা হয়েছে"
+  photos_updated: "ছবি আপডেট হয়েছে"
+  colorimetries_deleted: "রংমাত্রাসমূহ মুছে ফেলা হয়েছে"
+  locations_deleted: "অবস্থানসমূহ মুছে ফেলা হয়েছে"
+  tags_deleted: "ট্যাগসমূহ মুছে ফেলা হয়েছে"
+  types_deleted: "প্রকারসমূহ মুছে ফেলা হয়েছে"
+  watermark_updated: "ওয়াটারমার্ক আপডেট হয়েছে"
+  tags_updated: "ট্যাগ হালনাগাদ হয়েছে"
+  messages_marked_read: "Messages marked as read"
+  messages_deleted: "Messages deleted"
+  reply_sent: "Reply sent"
+
+theme:
+  light: "লাইট"
+  dark: "ডার্ক"
+
+role:
+  ROLE_USER: ব্যবহারকারী
+  ROLE_ARTIST: শিল্পী
+  ROLE_MODEL: মডেল
+  ROLE_DONATOR: দাতা
+  ROLE_ADVISER: উপদেষ্টা
+  ROLE_ADMINISTRATOR: প্রশাসক
